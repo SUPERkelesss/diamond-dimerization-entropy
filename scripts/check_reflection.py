@@ -1,4 +1,4 @@
-"""Independent finite test of Section 3 at m=1, both reading directions.
+"""Independent finite test of the window comparison at m=1, both reading directions.
 
 Combinatorial counts, probability tables and squared moments use exact
 rational arithmetic. Entropies use Decimal logarithms for diagnostics.

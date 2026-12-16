@@ -1,4 +1,4 @@
-"""Regenerate the vector figures for diamond.tex with ReportLab 4."""
+"""Regenerate the corner figure for the paper with ReportLab 4."""
 
 from math import atan2, cos, sin
 from pathlib import Path
@@ -58,42 +58,6 @@ def disk(c, x, y, r=2.5, color=INK, filled=True):
     c.circle(x, y, r, stroke=1, fill=1)
 
 
-def reflection():
-    c = canvas("reflection", 157)
-    line(c, (241, 7), (241, 150), LIGHT)
-    for x, doubled in [(119, False), (363, True)]:
-        label(c, x, 145, "Reflected coupling" if doubled else "Original cubic stack",
-              size=11, font="Helvetica-Bold")
-        for direction in [1, -1]:
-            positive = doubled or direction > 0
-            color = AQUA if positive else GOLD
-            a, b = x - 64, x + 64
-            edge_y = 77 + direction * 48
-            c.setFillColor(HexColor(PALE if positive else SAND))
-            c.rect(a, min(edge_y, 77), b-a, 48, stroke=0, fill=1)
-            line(c, (a, 77), (a, edge_y), color, 1.2)
-            line(c, (b, 77), (b, edge_y), color, 1.2)
-            line(c, (a, edge_y), (b, edge_y), color, 1.2)
-            arrow(c, (a+16, 77+10*direction), (a+16, 77+37*direction), color, 1.3)
-            label(c, x+8, 77+24*direction-3, "positive layers" if positive else "negative layers",
-                  10, color, "Helvetica-Bold")
-            if doubled:
-                label(c, x, edge_y+(4 if direction == 1 else -11), "e", 12,
-                      color, "Times-Italic")
-            else:
-                label(c, x, edge_y+(4 if direction == 1 else -11),
-                      "upper data" if direction == 1 else "lower data", 9, GRAY)
-        line(c, (x-99, 77), (x+99, 77), INK, 1.3)
-        for i in range(-5, 6):
-            inside = abs(i) <= 3
-            disk(c, x+18*i, 77, 3.3, INK if inside else GRAY, i in {-5,-1,2})
-        label(c, x+104, 73, "o", 12, GRAY, "Times-Italic", "left")
-        label(c, x-105, 73, "o", 12, GRAY, "Times-Italic", "right")
-        label(c, x, 2, "Opposite signs at the same mask x" if not doubled
-              else "Same sign and shared mask x", 9.5)
-    c.save()
-
-
 def corner():
     c = canvas("corner", 167)
     line(c, (241, 7), (241, 161), LIGHT)
@@ -149,5 +113,4 @@ def corner():
 
 
 if __name__ == "__main__":
-    reflection()
     corner()

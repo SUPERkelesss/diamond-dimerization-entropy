@@ -1,33 +1,31 @@
-# Manuscripts and figures
+# Perfect-matching entropy on hexagonal and cubic diamond
 
-[Short PDF](../output/pdf/diamond-short.pdf) · [Full PDF](../output/pdf/diamond.pdf) · [Proof guide](../RESEARCH.md) · [Formal verification](../lean/README.md)
+[Manuscript PDF · 16 pages](../output/pdf/diamond.pdf) · [LaTeX source](short/main.tex) · [Proof guide](../RESEARCH.md) · [Lean verification](../lean/README.md)
 
-Both manuscripts compare the entropy per atom for the two periodic diamond nets. The short paper is a convenient first reading. The full paper gives the quantitative window estimates, the height uniqueness argument and a stationary reflection appendix.
+The paper proves the strict entropy comparison by assembling a flow at a prescribed bottom trace and comparing the current for all minimizing heights.
 
-| Topic | Short paper | Full paper |
-| --- | --- | --- |
-| Model and theorem | [Section 1](short/main.tex) | [Section 1](model.tex) |
-| Finite windows and openings | [Section 2](short/window.tex) | [Sections 2](cuts.tex) [and 3](reflection.tex) |
-| Entropy at fixed occupations | [Section 3](bulk.tex) | [Section 4](bulk.tex) |
-| Prescribed bottom traces | [Section 4](short/surface.tex) | [Section 5](surface.tex) |
-| Local replacement | [Section 5](short/local.tex) | [Section 6](local.tex) |
-| Corner and sign contradiction | [Section 6](short/corner.tex) | [Sections 7](corner.tex) [and 8](finish.tex) |
-| Shell patching and strictness | [Appendix A](rigidity.tex) | [Appendix A](rigidity.tex) |
-| Angular rigidity | [Appendix B](short/angles.tex) | [Appendix B](angles.tex) |
-| Further details | [Verification scope](short/sources.tex) | [Stationary reflection](stationary.tex) · [Verification scope](sources.tex) |
+| Section | Source |
+| --- | --- |
+| 1 | [Periodic diamond nets and the theorem](short/main.tex) |
+| 2 | [A single wall of a cubic window](short/window.tex) |
+| 3 | [Entropy at fixed mean occupations](bulk.tex) |
+| 4 | [Surface comparison at a prescribed trace](short/surface.tex) |
+| 5 | [Transport of a linear cutoff](short/local.tex) |
+| 6 | [The common current and the corner contradiction](short/corner.tex) |
+| A | [Shell patching and strictness](rigidity.tex) |
+| B | [Angular rigidity](short/angles.tex) |
+| C | [Verification scope and references](short/sources.tex) |
 
-The short paper imports [bulk.tex](bulk.tex), [rigidity.tex](rigidity.tex) and the [corner figure](figures/corner.pdf) from the full paper. Keep the directory structure intact when copying the sources.
+## Build the manuscript
 
-## Build both PDFs
-
-From the repository root, with Python 3.11 or later and pdfLaTeX on the path, run
+Run this command from the repository root with Python 3.11 or later and pdfLaTeX on the path.
 
 ~~~sh
 python3 -B scripts/build_papers.py
 ~~~
 
-The [builder](../scripts/build_papers.py) uses a temporary directory and runs three passes for each document with shell escape disabled. It checks the final logs for warnings, missing characters and overfull boxes, then writes both files to [output/pdf](../output/pdf). The TeX dependencies are the AMS packages, geometry, graphicx, xcolor and hyperref. Both bibliographies are included in the sources.
+The [builder](../scripts/build_papers.py) runs three passes with shell escape disabled in a temporary directory. It checks the final log for warnings, missing characters and overfull boxes, then writes [output/pdf/diamond.pdf](../output/pdf/diamond.pdf).
 
-To edit a manuscript directly, use [diamond.tex](diamond.tex) from this directory or [main.tex](short/main.tex) from the short subdirectory. The vector figures are included. Regenerating them is optional and requires ReportLab 4 for [figures.py](figures.py).
+To build manually, run pdfLaTeX from the [short](short) directory with [main.tex](short/main.tex) as the entry point. Keep the directory structure intact. The main file reads two sections and the [corner figure](figures/corner.pdf) from the parent directory. The bibliography is included. The TeX dependencies are the AMS packages, geometry, graphicx, xcolor and hyperref. Regenerating the figure is optional and requires ReportLab 4 for [figures.py](figures.py).
 
-The two formal proofs share the discrete finite-window construction. The one-wall reduction and the continuum cutoff appear in the short manuscript. [ShortPatch.lean](../lean/ShortPatch.lean) checks the local algebra of that cutoff. See the [verification record](../lean/VERIFICATION.md) for the exact scope of each check.
+The two Lean proofs share the finite-window and mesh comparison. [ShortPatch.lean](../lean/ShortPatch.lean) checks the local algebra in Section 5. Appendix C and the [verification record](../lean/VERIFICATION.md) distinguish the analytic argument from the statements verified in Lean.

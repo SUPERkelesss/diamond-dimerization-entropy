@@ -1,4 +1,4 @@
-"""Build both manuscripts using the checked-in vector figures and pdfLaTeX."""
+"""Build the 16-page review manuscript with pdfLaTeX and the supplied figure."""
 from pathlib import Path
 import re
 import shutil
@@ -32,16 +32,15 @@ def main():
         raise SystemExit("Install pdfLaTeX first. See paper/README.md.")
     with TemporaryDirectory(prefix="diamond-review-") as tmp:
         paper = Path(tmp) / "paper"
-        for pattern in ("*.tex", "short/*.tex", "figures/*.pdf"):
+        for pattern in ("bulk.tex", "rigidity.tex", "short/*.tex", "figures/corner.pdf"):
             for src in SOURCES.glob(pattern):
                 out = paper / src.relative_to(SOURCES)
                 out.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, out)
-        typeset(exe, paper / "diamond.tex", Path(tmp) / "diamond.pdf")
-        typeset(exe, paper / "short/main.tex", Path(tmp) / "diamond-short.pdf")
+        result = Path(tmp) / "diamond.pdf"
+        typeset(exe, paper / "short/main.tex", result)
         DEST.mkdir(parents=True, exist_ok=True)
-        for name in ("diamond.pdf", "diamond-short.pdf"):
-            shutil.copyfile(Path(tmp) / name, DEST / name)
+        shutil.copyfile(result, DEST / result.name)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # From finite matchings to a strict entropy gap
 
-[Overview](README.md) · [Short paper](output/pdf/diamond-short.pdf) · [Full paper](output/pdf/diamond.pdf) · [Formal verification](lean/README.md)
+[Overview](README.md) · [Manuscript PDF](output/pdf/diamond.pdf) · [Formal verification](lean/README.md)
 
 The main difficulty is to prove that the logarithm of the count ratio grows **linearly in the number of atoms with a positive coefficient**. The following exact counts illustrate why a few small boxes cannot settle the question. They can be reproduced with [check_transfer.py](scripts/check_transfer.py).
 
@@ -11,7 +11,7 @@ The main difficulty is to prove that the logarithm of the count ratio grows **li
 | 3 by 3 | 2 | 36 | 61,192 | 85,600 |
 | 3 by 3 | 4 | 72 | 973,845,064 | 993,712,384 |
 
-The proof assumes the reverse weak inequality. It derives a sign constraint on a current integrated over a thin strip. A particular boundary profile forces the opposite sign. This guide follows the Lean proof and identifies where the manuscripts take different routes.
+The proof assumes the reverse weak inequality. It derives a sign constraint on a current integrated over a thin strip. A particular boundary profile forces the opposite sign. This guide follows the formal argument and explains where the paper uses a different method.
 
 ## 1. Which graphs are counted?
 
@@ -52,7 +52,7 @@ A [matrix norm bound](lean/DiamondDimerizationEntropy/BulkRigidity.lean) yields 
 
 In the cubic torus, resampling many disjoint windows would increase entropy if all common boundary conditions had a persistent local mismatch. The matrix norm bound limits this gain. [WindowGain](lean/DiamondDimerizationEntropy/WindowGain.lean) and [WindowLimit](lean/DiamondDimerizationEntropy/WindowLimit.lean) turn the entropy budget into a selection of walls. Switching alternating components bounds the cost of [punctures](lean/DiamondDimerizationEntropy/Puncture.lean) and [cuts](lean/DiamondDimerizationEntropy/CayleyCut.lean).
 
-The result is [CubicWindow.finite_test](lean/DiamondDimerizationEntropy/WindowDomination.lean). For a positive function $f$ on bottom masks it bounds the square of a fixed-wall weighted count by a controlled multiple of the two free counts with fields $f$ and its inversion. This step uses finite graphs. Appendix C of the full paper gives a separate stationary reflection argument.
+The result is [CubicWindow.finite_test](lean/DiamondDimerizationEntropy/WindowDomination.lean). For a positive function $f$ on bottom masks it bounds the square of a fixed-wall weighted count by a controlled multiple of the two free counts with fields $f$ and its inversion. This step uses finite graphs. [Section 2](paper/short/window.tex) of the manuscript obtains a related bound by selecting a most probable wall.
 
 Pass to [upper](lean/DiamondDimerizationEntropy/MeshUpper.lean) and [lower](lean/DiamondDimerizationEntropy/MeshLower.lean) bounds on a mesh. [Mesh.rules](lean/DiamondDimerizationEntropy/MeshRules.lean) combines the comparison of constant signs with submodularity from two replicas. [Mesh.switch_surface](lean/DiamondDimerizationEntropy/SwitchSurface.lean) handles reversal of an initial band. A [slowly varying field](lean/DiamondDimerizationEntropy/SlowStage.lean) and a [local replacement](lean/DiamondDimerizationEntropy/LocalComparison.lean) isolate the response to this switch.
 
@@ -76,7 +76,7 @@ $$
 
 [Fast.attain](lean/DiamondDimerizationEntropy/FastAttain.lean) supplies a minimizing height with $I_{1/i}\le0$ for each positive odd $i$ under the assumed ordering. The height may initially depend on $i$. The [secant inequality](lean/DiamondDimerizationEntropy/TriangleSecant.lean) preserves the slope constraints in the limit. [Discrete recovery](lean/DiamondDimerizationEntropy/FastRecovery.lean) and [bottom matching](lean/DiamondDimerizationEntropy/FastMatch.lean) ensure that the minimization and the observation refer to the prescribed trace.
 
-## What the short proof changes
+## Comparing currents
 
 The original formal proof uses [uniqueness of the height](lean/DiamondDimerizationEntropy/HeightUnique.lean). The alternate proof separates two tasks.
 
@@ -85,7 +85,7 @@ The original formal proof uses [uniqueness of the height](lean/DiamondDimerizati
 
 [ShortStrict](lean/ShortStrict.lean) uses these results for the same finite-graph theorem. [ShortAudit](lean/ShortAudit.lean) traverses proof terms to exclude dependence on the original strict inequality and the weighted-square argument for height uniqueness.
 
-The [short paper](paper/short/main.tex) also simplifies the analytic argument before the height problem. One most probable exterior suffices in a fixed window. The [fixed-trace comparison](paper/short/surface.tex) allows a change of stacking at the entire modified bottom. The [linear cutoff](paper/short/local.tex) uses the conserved flow $(1-p,-j,\sigma a_0)$ and corrects all horizontal occupations proportionally, so zero entries remain zero. Applying the replacement in both directions gives equality of scalar excess costs. In the continuum argument, taking the applied field to zero from both signs gives $I_t=0$ for all $t>0$ under the assumed ordering.
+The [paper](paper/short/main.tex) gives a continuum argument before the height problem. One most probable exterior suffices in a fixed window. The [fixed-trace comparison](paper/short/surface.tex) allows a change of stacking at the entire modified bottom. The [linear cutoff](paper/short/local.tex) uses the conserved flow $(1-p,-j,\sigma a_0)$ and corrects all horizontal occupations proportionally, so zero entries remain zero. Applying the replacement in both directions gives equality of scalar excess costs. In the continuum argument, taking the applied field to zero from both signs gives $I_t=0$ for all $t>0$ under the assumed ordering.
 
 [ShortPatch](lean/ShortPatch.lean) checks the local constraints, price and error bounds, matching at the top and the divergence algebra. The single-wall reduction, continuum transport and two-sided excess comparison remain written arguments. Both formal proofs use the discrete steps in Sections 3 and 4 above.
 

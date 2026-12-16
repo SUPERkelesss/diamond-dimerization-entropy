@@ -81,4 +81,4 @@ python3 -B scripts/check_transfer.py
 python3 -B scripts/check_reflection.py
 ~~~
 
-The [transfer test](../scripts/check_transfer.py) constructs both one-layer matrices, compares traces and checks selected boxes by direct enumeration. The [reflection test](../scripts/check_reflection.py) tests the full paper's resampling estimates on a fixed $2\times4$ cross-section, with both reading directions. It uses exact counts and rational probabilities, and evaluates logarithms separately with decimal arithmetic. These finite checks illustrate the proof mechanisms. The limiting strict inequality is proved in Lean.
+The [transfer test](../scripts/check_transfer.py) constructs both one-layer matrices, compares traces and checks selected boxes by direct enumeration. The [reflection test](../scripts/check_reflection.py) checks the resampling estimates on a fixed $2\times4$ cross-section, with both reading directions. It uses exact counts and rational probabilities, and evaluates logarithms separately with decimal arithmetic. These finite checks illustrate the proof mechanisms. The limiting strict inequality is proved in Lean.

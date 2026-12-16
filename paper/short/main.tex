@@ -6,7 +6,7 @@
 \definecolor{ink}{RGB}{29,62,91}
 \definecolor{sea}{RGB}{0,100,92}
 \usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea,
-pdfdisplaydoctitle=true,pdftitle={A shorter proof of the diamond dimer entropy gap},
+pdfdisplaydoctitle=true,pdftitle={Perfect-matching entropy on hexagonal and cubic diamond},
 pdfauthor={Research draft prepared with OpenAI Codex}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -31,13 +31,14 @@ pdfauthor={Research draft prepared with OpenAI Codex}]{hyperref}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[1]
 \raggedbottom
-\title{\bfseries\LARGE A shorter proof of the diamond dimer entropy gap}
+\title{\bfseries\LARGE Perfect-matching entropy on hexagonal\\[2pt]and cubic diamond}
 \author{\normalsize Research draft for the diamond-dimerization-entropy project}
 \date{\small 16 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We compare perfect matchings of two periodic diamond nets.
+We prove that hexagonal diamond has strictly greater perfect-matching
+entropy per atom than cubic diamond as all three periods tend to infinity.
 Under equality of their entropies, fixing the whole bottom trace
 would make the surface cost independent of layer reversals.
 A linear cutoff transports a correction along the horizontal
@@ -65,7 +66,7 @@ $s_\alpha=\lim(2NH)^{-1}\log D_\alpha$ exist. On common even heights,
 \end{theorem}
 The logarithm is natural and the normalization is per atom.
 In the proof $P_\alpha=2s_\alpha$ is per two-atom cell.
-We use the fixed-trace idea of the companion studies \cite{Long,ShortIce}.
+The comparison at fixed bottom trace also appears in \cite{ShortIce}.
 Section~\ref{sec:window} needs only the most probable wall of a
 fixed cubic window. Sections~\ref{sec:local} and~\ref{sec:corner}
 give the transport and selection arguments. Appendix~\ref{app:angles}

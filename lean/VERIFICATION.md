@@ -12,7 +12,7 @@ The public source tree was checked under Arch Linux on WSL. The main build began
 | Mathlib | [`6da929dc62a7af33b577a22d4a01c08ddfd4f8f6`](https://github.com/leanprover-community/mathlib4/tree/6da929dc62a7af33b577a22d4a01c08ddfd4f8f6) |
 | Accepted axioms | `propext`, `Classical.choice`, `Quot.sound` |
 
-The following results concern this proof snapshot. They do not certify every analytic step of the two papers or establish an explicit numerical value for the entropy gap.
+The following results concern this proof snapshot. They do not certify every analytic step of the paper or establish an explicit numerical value for the entropy gap.
 
 ## Main library
 
@@ -48,7 +48,7 @@ Passed. WeightedSquare dependencies: 18 in original, only avoid_level in alterna
 
 The counts include generated helpers, restricted to project declarations reachable from the rectangular comparison theorems. In the alternate proof, `Cylinder.avoid_level` states that a fixed horizontal line has measure zero. The proof uses no weighted-square vanishing theorem. The checker replayed `ShortPatch`, `ShortCurrent`, `ShortLeast` and `ShortStrict` individually against their respective imports.
 
-The two proofs share the finite-window and mesh comparison leading to `Fast.attain`. The alternative uses the common current and a least height. The local cutoff calculations in `ShortPatch` are a separate check of the short paper. The one-wall argument, continuum transport and two-sided comparison in that paper remain open to direct mathematical review.
+The two proofs share the finite-window and mesh comparison leading to `Fast.attain`. The alternative uses the common current and a least height. The local cutoff calculations in `ShortPatch` are a separate check of the manuscript. The one-wall argument, continuum transport and two-sided comparison in that paper remain open to direct mathematical review.
 
 ## Cross-check of exported proofs
 
@@ -70,7 +70,7 @@ The export covers the selected main-library results. The separate modules for th
 
 * The transfer-matrix tests passed, including the direct counts for the selected small boxes listed in the [guide](../RESEARCH.md).
 * The reflection test passed for both reading directions. Counts and probabilities used exact arithmetic. Logarithms were evaluated with 60 decimal digits of working precision.
-* Both manuscripts compiled in three pdfLaTeX passes with the supplied figures. The final logs had no warnings, missing characters or overfull boxes. The full document has 29 pages and the short document has 16.
+* The [16-page manuscript](../output/pdf/diamond.pdf) compiled in three pdfLaTeX passes with the supplied figure. The final log had no warnings, missing characters or overfull boxes.
 
 ## Identifying the proof inputs
 
