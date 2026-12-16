@@ -1,0 +1,167 @@
+\section{One current for all minimizing heights}\label{sec:corner}
+Set $F(p,j)=\min_q c_+(p,j,q)$, with continuous optimal
+$a_0=A(p,j)$ and $q_*=1/4-A(p,j)$. The continuous convex $F$
+is even in $j$. Its only nontrivial affine segments are on
+$p\pm j=1$. Indeed equality in convexity forces distinct
+minimizing lifts onto a common simplex edge of zero entropy.
+Off those sides the fibre has positive length, so its interior
+admits positive entropy by strict concavity along the fibre.
+
+At mean $\bar p$ and force zero, integrate the closed form
+$p\dd x-j\dd z$ on the cover to get a Lipschitz height $H$ with
+$H(x+1,z)=H(x,z)+\bar p$. Its bottom derivative fixes its bottom
+up to a constant. Minimize $\int_0^\infty\av{F(H_x,-H_z)}_x\dd z$
+for that bottom. Existence follows from \eqref{eq:bridge}.
+
+\begin{lemma}\label{lem:current}
+For a fixed bottom all minimizing heights give the same $q_*$
+almost everywhere. Under the assumed entropy ordering, for every
+such height and every $t>0$,
+\begin{equation}\label{eq:zero}
+                  \int_0^t\av{q_*(H_x,-H_z)}_x\dd z=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The midpoint of any two solutions is optimal. Its nonnegative
+convexity gap vanishes almost everywhere. Wherever slopes differ
+they therefore lie on a common sloping side, and on either side
+$0\le A\le1-p-|j|=0$. This proves the first assertion.
+
+Fix $t$. For each small nonzero $g$, mix the bottom derivative with
+$0$ or $1$ in a fraction tending to zero to get $u_g$ of the selected
+mean $B$. Take a positive-stack minimizer $Z_g$ for $m_+(u_g)$.
+Reverse just $q$ through depth $t$. This preserves scalar balance,
+the bottom and the untilted cost on changing those layers to negative.
+Proposition~\ref{prop:scalar} gives
+\begin{equation}\label{eq:flip}
+ 0\le 2g\int_0^t\av{q^{Z_g}}_x\dd z+
+              t\big(\ell_+(B,g)-\ell_+(B,-g)\big).
+\end{equation}
+The difference in parentheses is $o(|g|)$ by testing each
+minimizing background in the other problem. Both optimal $q$'s
+tend to zero by continuity.
+
+Every local weak-star limit of the full triples $Z_g$ minimizes
+at zero force and the original bottom. For the upper bound, seal a
+zero-force minimizer with arbitrarily small extra cost, mix through
+that fixed depth with the corresponding constant normal $0$ or $1$
+and $j=0$ as for $u_g$, then append the exact background at $B,g$.
+Use continuity and send the sealing error to zero. The lower bound
+follows on each fixed strip by lower semicontinuity since the linear
+term and floors vanish uniformly, then by exhaustion. Thus the
+limiting $q$ is the optimal lift almost everywhere. The strip integral
+passes to the limit linearly. The two signs of $g$ in \eqref{eq:flip}
+give opposite weak inequalities for the same integral.
+\end{proof}
+
+\subsection{Selecting a height by order}
+For each prescribed bottom take the pointwise least minimizer.
+It exists because minimizers are compact for local uniform convergence
+by the slope bounds and lower semicontinuity, and closed under
+minimum. Indeed minimum and maximum redistribute gradients and
+preserve the sum of costs. The closed sets imposing the smallest
+value at each point thus have the finite intersection property.
+The same minimum and maximum argument for ordered bottoms orders
+the least solutions. On a rectangle narrower than a period, an affine upper bound
+on its boundary also holds inside. Take the minimum with the plane inside, repeating
+on disjoint translates. The maximum costs at least the plane's
+energy by Jensen, so the minimum is optimal and leastness applies.
+
+Repetition preserves the least solution on any multiple of the period.
+Averaging period translates of a competitor with increments removed
+shows optimality of the repetition by convexity. The least minimizer
+on the longer period is invariant under the adjusted shorter
+translation, since this order automorphism preserves the problem.
+It therefore descends to the original least solution.
+
+\subsection{The corner}
+Take bottom $H_0(x)=\min(x,0)$ on $[-1/4,3/4]$, extended with
+increment $\bar p$. Let $H$ be its least solution.
+The reflected height $-1/4-H(-1/4-x,z)$ is another solution
+by evenness. Leastness at the two segment midpoints gives
+$H(-1/8,z)\le-1/8$ and $H(3/8,z)\le0$. Hence
+$H\le\min(x,0)$ between them since $0\le H_x\le1$.
+
+For $n\mid m$ the dilates $H_n=nH(x/n,z/n)$ satisfy $H_m\le H_n$.
+Indeed $H_0(x)=\bar p x-d(x)$ with the subadditive function
+\[
+ d(x)=\min_{k\in\ZZ}\{\bar p(x-k)_++(1-\bar p)(k-x)_+\}.
+\]
+Apply order on a common period, using scale invariance of minimality
+and the repetition property. Along factorials the dilates converge
+locally uniformly by monotonicity, common value at zero and the
+Lipschitz bound. The limit $U$ is homogeneous since multiplying
+factorials by any positive rational gives a cofinal sequence in the
+same divisibility order, eventually integral.
+
+The limit minimizes under compact changes in $z>0$. For a change
+$U+V$ in a rectangle clamp $H_n$ between $U+V\pm\delta_n$ with
+$\delta_n\downarrow0$ larger than the uniform error. This agrees
+with $H_n$ near the boundary, and for large $n$ the change repeats
+on disjoint translates. The changed-set indicators converge to
+$\ind_{\{V\ne0\}}$. Use boundedness of $F$ to replace the indicators,
+then lower semicontinuity on that fixed set. Gradients agree almost
+everywhere on the coincidence set.
+
+Write $U=z h(x/z)$. Its bottom is $\min(x,0)$ and $U\le\min(x,0)$.
+Since $(x-U)_x\ge|(x-U)_z|$, the value of $x-U$ lies between
+its bottom values at $x-z$ and $x+z$ by integration along the
+two directions, first smoothing if necessary. Hence
+\[
+ h(s)=s\quad(s\le-1),\qquad -1\le h(s)\le0\quad(s\ge-1).
+\]
+On $\{s>-1:h(s)>-1\}$ Lemma~\ref{lem:angle} gives local affinity.
+This set, if nonempty, is a terminal interval by monotonicity.
+Boundedness forces constancy there, contradicting continuity at
+its left end. Thus $U(x,z)=\min(x,-z)$.
+
+\paragraph{One inserted segment.}
+Fix $\rho=1/n$ for a sufficiently large factorial that $4\rho<1/8$
+and $H(x,\rho)\le\min(x,-\rho)+\rho/48$ on $|x|\le4\rho$.
+Replace the bottom there by its minimum with $x/2-\rho/24$, repeated
+with the same increment. Its least extension $\widetilde H$ lies
+below $H$. On $[-4\rho,4\rho]\times[0,\rho]$ compare with
+\[
+                 P(x,z)=x/2-\rho/24-5z/12 .
+\]
+On top $P(x,\rho)-\min(x,-\rho)\ge\rho/24$, on the sides use
+$H\le\min(x,0)$, and at the bottom use construction.
+Thus $\widetilde H\le P$. Equality on the inserted bottom segment
+$J=(-\rho/12,\rho/12)$ forces the average of $j=-\widetilde H_z$
+on $J\times[0,t]$ to be at least $5/12$ for $0<t\le\rho$.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.94\linewidth]{corner.pdf}
+\caption{The barrier forces a positive response above the inserted
+segment. The unmodified pieces have extreme normal slopes.}
+\end{figure}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+Put $R=q_*-(p-\bar p)/3=(1-p)/3-A(p,j)$.
+Then $R(1,0)=0$, $R\ge j-2(1-p)/3$ by the fibre bound, and
+$R(0,j)\ge0$. For the last assertion suppose the optimal honeycomb
+triple $a$ has $a_0>1/3$. Move to $b=(1/3,a_1+\delta,a_2+\delta)$
+with $\delta=(a_0-1/3)/2$, preserving $j$. At this interior triple
+the supporting prices from \eqref{eq:honey} give
+\[
+ S(a)-S(b)\le\delta\log
+ \frac{\sin(\pi b_1)\sin(\pi b_2)}{\sin^2(\pi/3)}\le0,
+\]
+since $\sin(x+y)\sin(x-y)=\sin^2x-\sin^2y$. This contradicts the
+unique optimal lift.
+
+Over each bottom segment the strip mean of $p=\widetilde H_x$
+tends to its prescribed slope by integration in $x$. At slopes zero
+and one this is also convergence in mean absolute difference.
+Continuity of $R$ gives nonnegative lower limiting contributions
+there. On $J$ the lower limiting average is at least
+$5/12-(2/3)(1-1/2)=1/12$. Since every slice has mean $\bar p$,
+\[
+ \liminf_{t\downarrow0}t^{-1}\int_0^t\av{q_*}_x\dd z
+ =\liminf_{t\downarrow0}t^{-1}\int_0^t\av R_x\dd z
+ \ge |J|/12=\rho/72>0 .
+\]
+This contradicts \eqref{eq:zero} and proves strictness. Joint
+convergence gives the claimed limit of the log ratio.
+\end{proof}

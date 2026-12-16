@@ -1,0 +1,125 @@
+\section{Entropy as a function of the four means}\label{sec:bulk}
+In the all-positive lattice the offsets are $0,e_1,e_2,e_3$.
+Let $a_i$ be the mean of the outgoing bit of type $i$. Set
+\[
+ \cD=\{a_i\ge0,\ \textstyle\sum_{i=0}^3a_i=1\},\qquad
+ S(a)=\max_{\mu:\,a(\mu)=a}\mathsf h(\mu),\qquad C(a)=P_c-S(a) .
+\]
+The maximum here is over stationary laws. Put $\bar a_i=\tfrac14$
+and use $+\infty$ for $C$ outside the simplex.
+
+\begin{proposition}\label{prop:cost}
+On $\cD$, $C$ is continuous, convex and permutation invariant.
+It has its only zero at $\bar a$. It is constant $P_c$ on each
+edge, and strictly convex on every segment not contained in an
+edge. Every ergodic component of a maximizing cubic law, up to a
+null family, has means $\bar a$.
+\end{proposition}
+
+\begin{proof}
+Each vertex of the simplex gives a constant matching. Mixing these
+and using upper semicontinuity of the entropy rate gives existence
+everywhere. Entropy is affine on stationary laws, giving concavity of
+$S$. At fixed $a$, every nearby $a'$ equals $(1-t)a+tu$ with $u$
+in the simplex and $t\to0$, by taking
+$t=\max_{i:a_i>0}(1-a'_i/a_i)_+$. This proves lower semicontinuity
+and hence continuity. Any permutation of the four offsets comes
+from a unimodular linear change and a relative translation of the
+two sublattices. This preserves stationarity and entropy per cell,
+as is also seen by tiling growing parallelepipeds with fixed cubes.
+
+On $a_3=0$, vertical dimers are absent almost surely. The entropy
+there equals the honeycomb entropy. Restrict to one layer for the
+upper bound by subadditivity and take independent copies for the
+lower bound. In our normalization the formula is \cite[Theorem~8]{Kenyon}
+\begin{equation}\label{eq:honey}
+ S(a)=\frac1\pi\sum_{i=0}^2 \Lambda(\pi a_i),\qquad
+ \Lambda(v)=-\int_0^v\log(2\sin t)\dd t .
+\end{equation}
+For clarity, the identification with stationary entropy can also be
+made directly. The honeycomb pressure at weights $c_i>0$ equals
+\[
+ \int_0^1\log\max\{c_2,|c_0+c_1e^{2\pi i t}|\}\dd t .
+\]
+For the lower bound use the absolute determinant of
+$c_0 I+c_1 z T_1+c_2 w T_2$ on a torus, where $T_1,T_2$ are coordinate
+shifts and $z,w$ are unit phases. Diagonalize and average its
+logarithm over the phases using the circle mean formula. For the
+upper bound use a row of length $n$ in a free square. Given the
+two horizontal end bits, its transfer between incoming and outgoing
+vertical masks is an absolute minor of the bidiagonal horizontal
+matrix times $c_2$ for each outgoing vertical bond, with bounded
+endpoint factors. Indeed the uncovered graph in the row is a union
+of paths. Embed the horizontal interval in the cycle of length $n+2$
+and let $T=c_0 I+c_1 T_1$ there. With row and column indices in
+increasing order the surviving matching in each minor is ordered,
+so its determinant is nonnegative. At fixed minor size $k$ the
+vertical masks determine distinct surviving row or column sets
+among the admissible masks for those end bits. The transfer block
+is a submatrix of $\bigwedge^k T$ times $c_2^{n-k}$ up to fixed
+endpoint factors. Its norm is bounded by a constant times
+$\prod_{\lambda\in\operatorname{spec}T}\max(c_2,|\lambda|)$, since
+$T$ is normal. Sum over $k$ and the end bits and multiply row norms.
+The additional log cost is $O(n\log n)$ in the square. This proves
+the formula by the same free-box entropy argument as before, now
+including the linear activities.
+
+Differentiating in $\log c_2$ gives the angular fraction on which
+$c_2>|c_0+c_1e^{2\pi it}|$. In a strict triangle of side lengths
+$c_i$ the fractions are the opposite angles divided by $\pi$,
+by symmetry for the other derivatives. Taking
+$c_i=\sin(\pi a_i)$ realizes any interior triple. The supporting
+fields then give $\dd S=-\sum_i\log c_i\dd a_i$, which integrates
+to \eqref{eq:honey} by continuity at a vertex. The entropy vanishes
+on edges. In independent coordinates $a_1,a_2$ the Hessian of $-S$
+in the triangle has positive first diagonal entry
+$\pi(\cot\pi a_1+\cot\pi a_0)$ and determinant $\pi^2$.
+
+For a segment with interior midpoint, affinity would give a common
+finite supporting field at its midpoint. If two different means
+maximize entropy plus this field, choose two extreme maximizing
+means, each realized by an ergodic maximizing law by ergodic
+decomposition. No two distinct maximizing means can share a facet.
+In fact the triangle pressure above is differentiable at all finite
+fields, including degenerate triangles, since the equality set of the
+circle test has measure zero. The midpoint of the two extreme means
+must therefore be interior. Lemma~\ref{lem:pair} in
+Appendix~\ref{app:rigid} excludes this possibility. A chord with
+midpoint on the boundary was handled on the facet. Symmetry now gives
+the unique minimum of $C$ and ergodic decomposition gives the last
+assertion.
+\end{proof}
+
+\subsection{Block estimates with prescribed individual means}\label{sec:block}
+A free cube of side $l$ has the two following bounds, also for a
+negative stack by reflecting both horizontal coordinates.
+\begin{enumerate}
+\item If a law in the cube has outgoing mean vector $a$ averaged
+over the cube, its entropy is at most $l^3(S(a)+o(1))$, uniformly
+in $a$ as $l\to\infty$. Otherwise take a convergent subsequence
+of offending means. The uniform-root and tiling argument of
+Proposition~\ref{prop:periodic} gives a stationary limit of too
+large an entropy, using continuity of $S$.
+\item Suppose an assignment of fractional means to every edge and
+stub has sums one and differs entrywise from the corresponding
+constant $a_i$ by at most $\delta\lambda$ with
+$\delta\le a_i\le1-\delta$ and $0<\lambda\le1$.
+There is a law with precisely the assigned means and entropy at
+least $(1-\lambda)l^3 S(a)$. Subtract $(1-\lambda)$ times the
+constant assignment and divide by $\lambda$. The remainder is
+feasible and is a convex combination of integral assignments by
+bipartite flow integrality. For example, orient by bipartition
+and end all stubs at a single balancing vertex. Mix a law
+representing the remainder with the restriction of a maximizing
+stationary law for $a$. The latter has entropy at least $l^3 S(a)$.
+For any feasible means including those without slack the entropy
+lower bound zero is always available, also with any prescribed
+integral exterior bits.
+\end{enumerate}
+If these laws on disjoint blocks give matching individual means
+across all interfaces, their entropies add in a log-count lower
+bound, losing at most $\log2$ per joined edge. This follows by
+testing the product law in \eqref{eq:price}. A linear field on
+the remaining free stubs contributes its expectation. These
+statements concern means, so they do not require one to find a
+common deterministic microscopic boundary for adjacent blocks.

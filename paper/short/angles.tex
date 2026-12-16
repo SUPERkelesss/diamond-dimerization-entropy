@@ -1,0 +1,110 @@
+\section{Rigidity on an angular interval}\label{app:angles}
+Here is the angular argument of \cite{Ice,Long} in the coordinates
+of the dimer triangle. It only uses convexity and the location of
+the affine chords.
+
+\begin{lemma}\label{lem:angle}
+Let $U=z h(x/z)$ be the homogeneous local minimizer of
+Section~\ref{sec:corner}. On each compact interval $I=[a,b]$
+in $\{s>-1:h(s)>-1\}$ the profile $h$ is affine.
+\end{lemma}
+\begin{proof}
+Put $s=x/z$, $l=\log z$, $p=h'$, $j=sp-h$.
+We first produce bounded $G$ and Lipschitz $K$ on $I$ with
+\begin{equation}\label{eq:support}
+ K'=G,\qquad (K-sG,G)\in\partial F(p,j)\quad\text{a.e.}
+\end{equation}
+Supports are taken on the closed triangle. Assume $a<b$.
+
+\paragraph{A bound for arbitrary trial slopes.}
+There is a compact modification with slopes uniformly interior
+on $I\times[0,1]$ in $(s,l)$. Take the minimum of $U$ with
+\[
+ \max\{c+mx-(1-2m)z,\ -A+x/2+z/4\}.
+\]
+For $m>0$ small, then $c>0$ small and $A$ large both planes
+lie below $U$ on the indicated set by $h>-1$. Their slopes are
+interior. Since $U\le\min(x,0)$ the first plane dominates near
+$z=0$ and the second at large distance. Dilation gives the same
+margin on $I\times[k,k+1]$ with support of area $O(e^{2k})$.
+
+For any measurable trial $(p+d,j+sd+w)\in\cT$ put
+\[
+ D(s)=\int_a^s d,\quad M=|D(b)|+\|w-D\|_\infty,\quad
+ \Delta=\int_I\{F(p+d,j+sd+w)-F(p,j)\}\dd s .
+\]
+We claim $\Delta\ge-CM$. Subtract the affine endpoint interpolant
+from $D$ to give $\psi$, extended by zero. Take a linear ramp
+$\eta$ from zero to one on $[0,1]$, one until $n+1$, then down
+to zero at $n+2$, zero elsewhere. The height change
+$e^{-l}\eta(l)\psi(s)$ has slope increments
+\[
+ e^{-2l}(\eta\psi',\ \eta(s\psi'+\psi)-\eta'\psi).
+\]
+Their difference from $e^{-2l}\eta(d,sd+w)$ on unit strip $k$
+is $O(e^{-2k}(M+e_k))$, where $e_k$ is one on the two end strips
+and zero elsewhere. Add the dilated interior changes with weights
+$\lambda_k=C_1e^{-2k}(M+e_k)$ and divide the entire change by
+$1+\sum\lambda_k$. Before division the intended slopes mix the
+trial with weight $e^{-2l}\eta$, the original with the remaining
+unit weight, and the modified fields with weights $\lambda_k$.
+Put the error divided by $\lambda_k$ into the active modified
+field, omitting zero errors. Large $C_1$ ensures feasibility even
+where supports overlap. By minimality, convexity and the area
+factor $e^{2l}$,
+\[
+ 0\le(n+1)\Delta+C_2\sum_k e^{2k}\lambda_k .
+\]
+Here each modification costs at most the oscillation of $F$
+times its support area and the active strip area. Divide by $n$
+and pass to the limit.
+
+\paragraph{Separation.}
+Separate the convex set of $(D(b),w-D,t)$ with $t\ge\Delta$
+from the open cone $t<-CM$ in $\RR\times L^\infty(I)\times\RR$.
+Both closures contain zero and the cone projects onto every
+defect, so the cost coefficient can be normalized to give
+$c_0D(b)+\mathcal G(w-D)\le\Delta$ for a bounded linear functional.
+The terms involving $D$ are $O(\|d\|_1)$. For $|w|\le\gamma=\min_I(1+h)>0$
+mix the old slope with $(0,-h+\gamma\operatorname{sgn}w)$ in
+fraction $|w|/\gamma$. This is feasible and gives exactly the
+displayed trial form, with $|d|\le |w|/\gamma$.
+By convexity $\Delta\le C_3\|w\|_1$. Testing both signs and scaling
+shows $|\mathcal G(w)|\le C_4\|w\|_1$, so it has a bounded density
+$G$. Fubini gives $K(s)=c_0-\int_s^bG$. Test constant trial slopes
+on arbitrary measurable subsets, using a countable dense set, to
+obtain \eqref{eq:support}.
+
+\paragraph{A common supporting plane.}
+At any $s$ each cluster slope from regular points minimizes
+$F(v,sv-h(s))-K(s)v$ along the feasible line, by taking a cluster
+support. Here $sv-h(s)\ge0$ for all $0\le v\le1$, since
+$h(s)\le\min(s,0)$. The only possible affine side in this half
+has slope $-1$, while $s>-1$. The minimizer is therefore unique.
+Compactness gives continuous representatives of $p,j$.
+
+Write $E(t)=F(p(t),j(t))$. For any cluster support at $u$ with
+second entry $G_*$ and any $v$ one has
+\begin{align*}
+0&\le E(v)-E(u)-(K(u)-uG_*)(p(v)-p(u))-G_*(j(v)-j(u))\\
+ &=\int_u^v (p(v)-p(t))(G(t)-G_*)\dd t .
+\end{align*}
+Indeed $j(v)-j(u)=u(p(v)-p(u))+\int_u^v(p(v)-p(t))\dd t$.
+Subtracting the last line from the support remainder leaves
+$[E-pK]_u^v+\int_u^v pG$. This is additive and antisymmetric.
+The two support inequalities bound its absolute value by
+$2\|G\|_\infty |v-u|\operatorname{osc}_{[u,v]}p$.
+Subdivision makes it zero.
+
+If $p$ varies, restrict to an interval $[c,d]$ with distinct
+extrema at its endpoints. For $p(c)<p(d)$ take a cluster
+support at some $u$ realizing the essential supremum of $G$
+on that interval. For the opposite order take the infimum.
+Both integrals with $v=c,d$ are nonpositive. Thus one support
+touches both endpoints, forcing a chord of slope $-1$. Yet
+\[
+ \frac{j(d)-j(c)}{p(d)-p(c)}
+ =c+\int_c^d\frac{p(d)-p(t)}{p(d)-p(c)}\dd t\ge c>-1.
+\]
+Hence $p$ is constant.
+\end{proof}

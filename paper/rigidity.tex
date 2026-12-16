@@ -1,0 +1,204 @@
+\section{Patching and strictness for the cubic matching entropy}\label{app:rigid}
+We include the specialization of the periodic-flow argument of
+\cite{Flows,Ice} to matchings. It draws on the patching and
+double-dimer ideas of \cite{CSW}. The graph in this appendix has
+the four offsets of Section~\ref{sec:bulk}, or their horizontal
+reflection. Orient every reference edge from $V$ to $U$.
+A capacity-$c$ flow has entries in $[0,c]$ and divergences $c,-c$
+at these two types. We need $c=1,2$.
+
+\begin{lemma}[Shell patching]\label{lem:patch}
+Dilate two fixed nested rectangular boxes by $n$, leaving a positive
+macroscopic gap on each side. Take two flows $f^I,f^O$ of the same
+capacity, defined at least on a neighbourhood of the closed outer
+box including its interior. In the open shell suppose the rescaled
+coordinates of each type for both flows converge weakly to the
+same constant $u_i$, with $0<u_i<c$. For all sufficiently large $n$
+one can agree with $f^I$ on edges touching the inner box and with
+$f^O$ on edges touching the exterior of the outer box within the
+given domain. If the data
+are integral one can do this integrally.
+\end{lemma}
+\begin{proof}
+Use the two vertices of a cell together when making the boxes.
+Free the edges wholly in the shell. Divergence sums are consistent
+because the fixed data across each complete box boundary come from
+a flow defined throughout that box. By the flow cut criterion we need for every shell
+vertex indicator $s$, extended by zero, with
+$\eta_e=s_{\rm tail}-s_{\rm head}$,
+\begin{equation}\label{eq:cuttest}
+ E(s):=\sum_{\rm free}(c(\eta_e)_+-\eta_e u_e)
+         +\sum_{\rm fixed}\eta_e(f_e-u_e)\ \ge 0 .
+\end{equation}
+Here $u_e$ is $u_i$ on type $i$, a feasible constant by weak
+convergence, and $f_e$ is the specified value at each fixed edge.
+This is the outgoing-capacity test with the divergence of $u$
+subtracted. Integrality follows from the integer flow theorem.
+
+Suppose there are negative minima along a subsequence and take
+minimizers. Each free cut costs at least
+$\delta=\min_i\{u_i,c-u_i\}>0$, while only $O(n^2)$ fixed terms
+can occur. The rescaled indicators for the two types therefore
+have a common subsequential strong local $L^1$ limit in the shell
+which is zero or one almost everywhere. To see compactness, compare
+types by the zero edge and compare neighbours of each type by
+two-edge paths, with bounded congestion. Hence grid variation is
+$O(n^2)$ on interior compact sets. Averaging on cubes of width
+$\eps n$ costs $O(\eps)$ in normalized $L^1$ by summing nearest
+differences, which gives the assertion by successive refinements.
+
+Choose smooth cutoffs $\chi_I,\chi_O$ equal to one at their own
+fixed boundaries and with disjoint supports leaving a connected
+middle band. At a tail cell $x$ form
+\[
+ g_e=u_e+\sum_{a=I,O}\chi_a(x/n)(f^a_e-u_e).
+\]
+This agrees with the fixed values and respects capacity. The total
+$\sum_e\eta_e(g_e-u_e)$ is $o(n^2)$. In fact for each term move
+the cutoff from the tail to the head by zero divergence of $f^a-u$.
+For an offset $d_i$ one obtains a factor
+$n^{-1}d_i\cdot\nabla\chi_a(x/n)+O(n^{-2})$ times a head indicator.
+Changing the head indicator to the tail one costs $O(n)$ in the
+sum. After division by $n^2$ the leading term pairs a strongly
+convergent test with a bounded sequence converging weakly to zero.
+In \eqref{eq:cuttest} the remaining expression is now
+$\sum_{\rm free}(c(\eta_e)_+-\eta_e g_e)\ge0$.
+Negativity forces $o(n^2)$ cut edges in the middle band. The common
+limit there is constant, by the translated paths and connectedness.
+
+In a smaller closed separating band there can in fact be no cut
+edge for large $n$. Around an endpoint of such an edge take cell
+cubes of radius $l$, $2\le l\le c_0 n$, wholly in the band. For
+either phase let $B_l$ be its vertices in this cube. Flip $B_l$
+in the minimizing indicator, using \eqref{eq:cuttest}. Each removed
+cut saves at least $\delta$, each new cut costs at most $c$, and
+new cuts go to the same phase outside. Thus
+\[
+ |B_l|^{2/3}\le C_1|\partial B_l|
+ \le C_2(|B_{l+2}|-|B_l|).
+\]
+The first bound follows by the grid edge isoperimetric inequality
+on each type and the bounded-congestion paths. For the grid, count
+the nonempty coordinate lines and apply the Loomis--Whitney
+inequality. Starting with both phases present, induction gives
+$|B_l|\ge c_1l^3$ at even radii for sufficiently small $c_1>0$.
+This contradicts strong convergence to one phase.
+
+Thus a narrower separating band has one constant indicator value
+$\alpha$. Extend its inner portion by $\alpha$ through the rest of
+the shell and do the same for its outer portion. Test the first
+against the feasible $f^I$ at both boundaries and the
+second against $f^O$ at both. Each test is nonnegative. The free
+terms add to the original ones, and the extra fixed terms are
+$\alpha$ times net fluxes of $f^a-u$ through whole boxes, hence
+zero. This contradicts negativity and proves the patching lemma.
+\end{proof}
+
+\begin{lemma}[Two maximizing laws]\label{lem:pair}
+For any finite linear field on the four outgoing occupations, two
+ergodic maximizing laws for entropy plus this field cannot have
+distinct means with interior midpoint.
+\end{lemma}
+\begin{proof}
+Let $X,Y$ be independent samples from such laws, and let
+$f=X+Y$. Entries equal to one in $f$ form a disjoint collection of
+cycles and doubly infinite simple paths. These are the disagreements.
+Write $w$ for the field and $P(w)$ for the maximal weighted rate.
+For any stationary law $\nu$ on integral capacity-two flows let
+$\kappa(\nu)$ be the mean number of finite disagreement cycles
+per cell, counted once at their lexicographically least vertex.
+Then
+\begin{equation}\label{eq:pairrate}
+ \mathsf h(\nu)+\kappa(\nu)\log 2+w\cdot\EE_\nu f(0)\le2P(w).
+\end{equation}
+Indeed, allocate the two alternating colours on each component
+independently and fairly, obtaining two matchings. This prescription
+is equivariant in distribution. The entropy rate gained is
+$\kappa\log2$, since each cycle wholly inside a box contributes
+one fair bit, and the other pieces are bounded in number by the
+boundary bonds. This also bounds the rate added under any colouring.
+The entropy of the pair is bounded above by the sum of its marginal
+entropies. For the law of $X+Y$ equality follows by independence
+and the upper bound on the entropy of the colours.
+
+A law attaining \eqref{eq:pairrate} preserves null sets under legal
+finite replacements. Here is the precise argument. A violation
+for two fixed interior patterns $\alpha,\beta$ would yield exterior
+cylinder tests $E$ requiring legality, with
+$\nu(E,\alpha)=u\ge a>0$ and $\nu(E,\beta)<q$ for arbitrarily small
+$q$. Approximate the separating exterior event in both measures by
+cylinders. Place translates on a sufficiently sparse grid to separate
+all tests. Independently turn each eligible $\alpha$ into $\beta$
+with probability $p$ and randomize the grid phase. The entropy gain
+per grid site is at least
+\[
+ u[-p\log p-(1-p)\log(1-p)]-(up+q)\log 2 .
+\]
+Indeed the decisions are visible given the input and output, and
+given the output a single bit per occurrence of $(E,\beta)$ recovers
+the input. Apply the chain rule in large boxes, ignoring the bounded
+boundary neighbourhood, and condition on the finite grid phase.
+The field loss and the destroyed-cycle term together cost at most
+$K up$, charging every destroyed cycle to an edited edge. The
+constant depends only on the interior patterns and field. Choose
+$p$ small and then $q$ small to contradict \eqref{eq:pairrate}.
+By countability, every almost sure property of the uncoloured flow
+therefore holds after all feasible finite edits simultaneously.
+
+Direct the disagreements by the sign of $X-Y$ in reference directions.
+Choose one coordinate and its sign as height so the mean displacement
+of directed edges per cell in that direction is positive. This is
+possible by the distinct means and the three basis offsets. Give
+every directed step starting in cell zero unit mass in expectation,
+normalizing by the mean number of such steps. Following the successor
+and translating its start to the origin preserves this probability
+by stationarity and uniqueness of the predecessor. The two-sided
+ergodic theorem for this invertible map shows that the forward
+vertical velocity exists and equals the mean of the forward increments
+on the past half as well. This holds almost surely at every step.
+The expected velocity is positive. Thus a ray escaping upwards with
+positive linear speed has its other end going downwards at the same
+speed. This last property is intrinsic to the uncoloured data and
+survives all the finite edits just described.
+
+At a horizontal plane count crossings which, followed into the upper
+half-space, never return and have positive upward speed. Their intensity
+per horizontal cell is $\theta>0$. A positive-speed path has a last
+upward crossing, so countability and translation invariance give
+positive intensity. In a square of side $l$ the expected number of
+crossings whose upward excursion returns outside the square is
+$o(l^2)$. For return displacement at most $M$ use a boundary strip.
+For the rest use the probability of a finite return with displacement
+larger than $M$, then send $M$ to infinity.
+
+Let $a$ be the interior midpoint. There are periodic matchings
+with means tending to $a$. To interpolate two periodic matchings take
+a common period torus and enlarge each period by $m$. Each cycle of
+their difference lifts to at least $m^2$ equal-length cycles since a
+translation modulo $m$ has order at most $m$. Switching a rounded
+fraction of the lifts approximates any mixture. Iterate from the four
+constant matchings. Use successively better approximants slowly
+enough that their periods are $o(n)$. Doubling them gives flows
+weakly tending to $2a$ with no disagreements.
+
+Take the box $[-An,An)^2\times[-n,n)$ and a core with every face
+moved in by $n/2$, with $A>2$ integral and $n$ even. The spatial
+ergodic theorem for $X$ and for $Y$ gives the weak limit $2a$ on
+this shell almost surely, by testing rational subboxes. Joint
+ergodicity is unnecessary. Lemma~\ref{lem:patch} now allows a
+finite integral edit putting the doubled matching into the core
+with probability tending to one.
+
+On the unchanged top window follow the positive-speed escaping rays
+backwards into the edited box. They are on distinct paths, and each
+other end has to descend. Skip top excursions that return within
+the window. Before leaving the upper part each path must use a
+side edge, a top departure with a return outside the window, or
+a middle-plane crossing outside the core. No second nonreturning
+top excursion is possible. The side edges and available middle
+crossings together number $O(An^2)$ with an absolute constant.
+The paths share no edges. Taking expectations, dividing by $(2An)^2$
+and bounding the contribution of failed edits by their probability,
+we get $\theta\le C/A$ as $n\to\infty$. Let $A\to\infty$ for a
+contradiction.
+\end{proof}

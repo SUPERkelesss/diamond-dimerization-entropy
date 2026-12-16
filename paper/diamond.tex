@@ -1,0 +1,71 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{RGB}{29,62,91}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea,
+pdfdisplaydoctitle=true,pdftitle={Perfect-matching entropy on hexagonal and cubic diamond},
+pdfauthor={Research draft prepared with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\bfseries\LARGE Perfect-matching entropy on hexagonal\\[2pt]and cubic diamond}
+\author{\normalsize Research draft for the diamond-dimerization-entropy project}
+\date{\small 16 December 2026 \enspace$\cdot$\enspace AI-assisted mathematical argument}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof of strict separation of the close-packed dimer entropies
+of the two diamond nets with periodic boundary conditions. We reflect two slabs conditionally
+on a common mask of vertical dimers. A resampling estimate and a bound on punctured permanents turn
+finite matching counts into a lower bound for the entropy gap.
+We prove that some finite test gives a strictly positive bound.
+If all these tests failed, two continuum half-space variational
+problems would have identical values.
+A boundary profile with a corner contradicts this identity. The argument
+adapts the surface comparison for ice to the one-edge constraint.
+The sloping sides of the dimer slope triangle require a separate
+uniqueness argument for heights.
+\end{abstract}
+{\small\tableofcontents\par}
+\input{model}
+\input{cuts}
+\input{reflection}
+\input{bulk}
+\input{surface}
+\input{local}
+\input{corner}
+\input{finish}
+\appendix
+\input{rigidity}
+\input{angles}
+\input{stationary}
+\input{sources}
+\end{document}

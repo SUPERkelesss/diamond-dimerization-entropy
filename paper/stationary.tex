@@ -1,0 +1,103 @@
+\section{An alternative proof by stationary reflection}\label{app:stationary}
+Here is a second derivation of the implication from equality
+\eqref{eq:tie} to \eqref{eq:nowitness}. It gives a conditional
+square identity for every stationary maximum-entropy cubic law
+$\mu$. Use $\pi$ for its entrance mask law and retain the slab
+and prism notation from Section~\ref{sec:reflect}.
+
+\begin{lemma}[Reflection at fixed entrance]\label{lem:reflect}
+Under \eqref{eq:tie}, two conditionally independent copies of this
+$m$-layer slab given the entire entrance plane, facing away from it,
+have the local uniformity of Proposition~\ref{prop:periodic}.
+This holds in either reading direction. The assertion concerns
+resampling inside the double slab with all exterior bonds fixed.
+\end{lemma}
+\begin{proof}
+Concatenate the forward and backward conditional kernels alternately
+as a two-sided stationary chain of slabs, identifying successive masks.
+The regular conditional distributions exist on countable products of
+finite spaces. The law is horizontally stationary, choosing versions
+equivariantly off a common null set by countability of translations.
+Its vertical period is $2m$. At a junction the past and future slabs
+are independent given the mask, with the same law when read outwards,
+by the joint endpoint construction.
+
+Here is an entropy check which allows infinite masks. For a horizontal
+rectangle $B$ let $Y_B$ record one slab's markings on its columns,
+including the two vertical masks there. Recording the entrance
+twice in successive slabs is harmless. In the homogeneous law
+let $X$ be the full entrance plane. For every finite horizontal
+set $J$,
+\[
+              \mathsf H(Y_B\mid X|_J)\ \ge\ m|B|P_c .
+\]
+Indeed order a tall box by slabs, tiled horizontally by translates
+of $B$. For each tile away from the boundary the previous slab
+already records the corresponding translate of $X|_J$. By the
+chain rule the joint box entropy is at most the number of tiles
+times this conditional entropy plus a boundary error of vanishing
+relative size for fixed $J,B,m$. This proves the inequality after
+division by the volume. Let $J$ exhaust the plane by martingale
+convergence. The backward homogeneous law has the same entropy by
+reflection.
+
+Now in the chain, condition the new slab over $B$ on all previous
+whole slabs. The Markov property gives exactly the entropy conditional
+on its entire entrance mask. Summation is a lower bound on box
+entropy, since less conditioning can only increase entropy. Thus the
+chain has rate at least $P_c$. By \eqref{eq:holder} and \eqref{eq:tie}
+it maximizes entropy on its periodic word. Apply
+Proposition~\ref{prop:periodic}.
+\end{proof}
+
+\subsection{A square in the conditional probabilities}
+Set
+\[
+ \pi_o(x)=\PP_\mu(x\mid o),\qquad
+ k_e(x,o)=\PP_\mu(e\mid x,o)
+\]
+in the chosen reading direction. In the reflected chain, given $o$,
+the probability of $x$ and the \emph{same} $e$ on both halves is
+$\pi_o(x) k_e(x,o)^2$. Given $o$ and these two copies of $e$, the
+conditional weights of $x$ are proportional to $Z_e^\sigma(x)^2$,
+by the Gibbs property. Indeed the entire double prism can be filled
+again and the two halves then interact only through $x$. Consequently
+for almost every $o$ and every $e$ there is $c_e(o)\ge0$ with
+\begin{equation}\label{eq:square}
+ \pi_o(x) k_e(x,o)^2 = c_e(o)\, Z_e^\sigma(x)^2\qquad\text{for all }x .
+\end{equation}
+If the conditioning event has zero probability take $c_e=0$.
+This derivation makes no uniform positivity assumption on a
+conditional mask probability.
+
+For any set $\mathcal G$ of outer patterns of probability $\beta>0$
+under $\mu$ this gives
+\begin{equation}\label{eq:stationaryplane}
+ \EE_\pi F^2\ge2^{-b}\beta^2
+ \left(\frac{\min_{e\in\mathcal G}Z_e^\sigma(F)}{Z^\sigma(1)}\right)^2 .
+\end{equation}
+\begin{proof}
+Put $d=\min_{\mathcal G}Z_e^\sigma(F)/Z^\sigma(1)$.
+Taking the nonnegative square root of \eqref{eq:square} gives
+$\sqrt{\pi_o(x)}\, k_e(x,o)=\sqrt{c_e(o)}\,Z_e^\sigma(x)$.
+Consequently
+\[
+ \begin{aligned}
+ \sum_x\sqrt{\pi_o(x)} F(x)
+ &\ge \sum_{e\in\mathcal G}\sqrt{c_e(o)}\,Z_e^\sigma(F)\\
+ &\ge d \sum_{e\in\mathcal G}\sqrt{c_e(o)}\,Z_e^\sigma(1)
+ \ \ge\ d\,\PP_\mu(e\in\mathcal G\mid o).
+ \end{aligned}
+\]
+The last step uses $\sqrt{\pi_o(x)}\ge\pi_o(x)$. Apply
+Cauchy--Schwarz over the $2^b$ masks and then over $o$.
+\end{proof}
+
+Now specialize $\mu$ to a local limit of uniform cubic tori,
+which maximizes by Proposition~\ref{prop:periodic}. For the good
+set \eqref{eq:good}, the cut of $A$ in the proof of
+Proposition~\ref{prop:plane} gives $\beta\ge1/2$ in this limit.
+The unweighted cuts of the double prism in the same proof give
+$\EE_\pi F^2\le\mathcal U(F)$. Together with
+\eqref{eq:stationaryplane} this proves \eqref{eq:nowitness}
+under \eqref{eq:tie} without the finite entropy calculation.

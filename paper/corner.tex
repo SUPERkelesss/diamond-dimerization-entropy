@@ -1,0 +1,238 @@
+\section{The scalar corner on the dimer triangle}\label{sec:corner}
+Write
+\begin{equation}\label{eq:FR}
+ F(p,j)=\min_q c_+(p,j,q),\qquad
+ R(p,j)=q_*(p,j)-(p-\bar p)/3=(1-p)/3-a_0^*(p,j),
+\end{equation}
+where the star indicates the minimizing lift. On the triangle
+$\cT$ the lift is unique and continuous as in \eqref{eq:floor}.
+The cost $F$ is convex, continuous and even in $j$. Its only
+nontrivial affine segments are on the two sloping sides
+$p\pm j=1$. Indeed, equality in convexity requires the minimizing
+lifts to be on a common simplex edge. At $|j|<1-p$ there is a lift
+with positive entropy, in the relative interior of the honeycomb
+facet if $p=0$ and otherwise in the interior. On either sloping
+side the lift is forced and has zero entropy.
+
+We will need
+\begin{equation}\label{eq:Rsign}
+      R(0,j)\ge0,\qquad R(1,0)=0,\qquad
+      R(p,j)\ge j-\tfrac23(1-p).
+\end{equation}
+For the last bound use $a_0\le1-p-j$ in every lift.
+For the first, suppose the optimal honeycomb triple
+$a=(a_0,a_1,a_2)$ has $a_0>1/3$. Set
+$\delta=(a_0-1/3)/2$, $b=(1/3,a_1+\delta,a_2+\delta)$.
+This interior triple has the same difference $j$.
+The supporting prices $\log c_i$ at $b$, with
+$c_i=\sin(\pi b_i)$ as in Section~\ref{sec:bulk}, give
+\[
+ S(a)-S(b)\le-\sum_{i=0}^2(a_i-b_i)\log c_i
+           =\delta\log(c_1c_2/c_0^2)\le0 .
+\]
+The last step uses
+$\sin(x+y)\sin(x-y)=\sin^2x-\sin^2y$ with $x=\pi/3$.
+This contradicts uniqueness, even if $a$ is on the boundary.
+
+\subsection{Heights and a conserved weighted square}
+For mean $\bar p$ a scalar flow corresponds to a Lipschitz height
+$H$ with $(H_x,-H_z)=(p,j)$ and increment
+$H(x+1,z)-H(x,z)=\bar p$. This follows by integrating the closed
+form $p\dd x-j\dd z$ on the cover, or by smoothing and taking a
+locally uniform limit. Fixing the bottom derivative determines
+the bottom height up to a constant. At $g=0$, $B=\bar p$, the
+excess after choosing the minimizing lift is
+\[
+             \cE(H)=\int_0^\infty\int_0^1 F(H_x,-H_z)\dd x\dd z .
+\]
+Existence for prescribed admissible bottom follows from
+\eqref{eq:bridge} and compactness. The same facts hold for any
+horizontal period, with normalized average and the corresponding
+increment.
+
+\begin{lemma}\label{lem:unique}
+For fixed bottom height of mean slope $\bar p$ the minimizing
+height is unique. Ordered bottoms of that mean on a common
+period have ordered solutions.
+\end{lemma}
+\begin{proof}
+Let $H_1,H_2$ minimize with the same data. Set $W=H_1-H_2$,
+$K=x-(H_1+H_2)/2$. Convexity is an equality almost everywhere
+at their midpoint. Wherever the gradients differ, both lie on
+a common sloping side. Thus $K_x\ge|K_z|$ and
+\[
+           K_x W_z-K_z W_x=0\qquad\text{almost everywhere}.
+\]
+For example, on $p+j=1$ both heights satisfy $H_z=H_x-1$,
+so $W_z=W_x$ and $K_z=K_x$. The other side gives the opposite
+two signs.
+
+Here is an integration by parts that does not need any second
+derivatives. Extend both heights by the common bottom for $z<0$.
+For $T>0$ set $Y=\min(0,z-T)W^2$, periodic in $x$ and supported
+in $0\le z\le T$. With $D_i^\pm$ denoting forward and backward
+differences divided by the same step $0<\delta\le1$, we have
+\begin{equation}\label{eq:squareconservation}
+ \int_{[0,1]\times[0,T+1]}
+ (D_x^+K\,D_z^-Y-D_z^+K\,D_x^-Y)\dd x\dd z=0 .
+\end{equation}
+Indeed move each backward difference onto the other factor by
+translation. The forward differences of $K$ are periodic even
+though $K$ has an increment, the support of $Y$ prevents vertical
+boundary terms, and the two forward differences commute.
+Lipschitz bounds give dominated convergence as $\delta\downarrow0$.
+The limit integrand $K_xY_z-K_zY_x$ equals $K_xW^2$ below $T$ and
+zero above it, almost everywhere. Hence $K_xW^2=0$ almost everywhere.
+Where $W\ne0$ this forces $p_1=p_2=1$ and $j_1=j_2=0$.
+Thus $\partial_z(W^2)=2WW_z=0$ almost everywhere, including on
+$\{W=0\}$. Absolute continuity on vertical lines and continuity in
+$x$ imply $W=0$. For ordered data take the minimum and maximum.
+These operations redistribute gradients and preserve the sum of
+the two costs. Minimality and uniqueness give the ordering.
+\end{proof}
+
+We will also compare with an affine plane on a bounded rectangle.
+A plane minimizes for its own boundary by Jensen. If the old
+solution lies below the plane on the boundary, taking the minimum
+inside cannot increase the energy, by applying Jensen to the
+maximum. It therefore agrees with the original solution by
+Lemma~\ref{lem:unique}, extending the change periodically in
+disjoint rectangles.
+
+\subsection{A corner that forces a positive response}
+\begin{proposition}\label{prop:corner}
+There exists a piecewise affine bottom height of increment $\bar p$
+on period one such that its minimizing extension $H$ satisfies
+\begin{equation}\label{eq:response}
+ \liminf_{t\downarrow0}\frac1t\int_0^t\int_0^1
+                R(H_x,-H_z)\dd x\dd z>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Start with the bottom $H_0(0)=0$ of slope one on $(-\bar p,0)$
+and zero on $(0,1-\bar p)$, extended with the required increment.
+Write $H$ temporarily for its minimizing extension. Reflection of
+$x$ about either segment midpoint followed by negation of the height
+and a constant adjustment preserves the data and the energy. By
+uniqueness the height on each midpoint line is constant in $z$.
+Between the two lines the slope bounds therefore give
+$H(x,z)\le\min(x,0)$.
+
+\paragraph{The homogeneous limit.}
+Let $H_n(x,z)=n H(x/n,z/n)$. For $n$ dividing $m$, $H_m\le H_n$.
+In fact
+\[
+ H_0(x)=\bar p x-d(x),\qquad
+ d(x)=\min_{k\in\ZZ}\big\{\bar p(x-k)_++(1-\bar p)(k-x)_+\big\}.
+\]
+The function $d$ is subadditive, giving the order at the bottom.
+A repeated minimizing height still minimizes on each multiple of
+its period by averaging the translates of any competitor with
+the constants adjusted and using convexity. Apply the comparison
+lemma on the common period. Along factorials the dilates thus
+converge locally uniformly to $U$. They are uniformly Lipschitz
+with common value zero at the origin. Dilation by a positive rational
+gives a cofinal sequence for the same divisibility order, after
+discarding finitely many terms. Hence $U$ is homogeneous by
+continuity.
+
+This limit minimizes under compact changes in the open upper
+half-plane. Indeed each dilate has this property in every fixed
+rectangle for large $n$, by periodic repetition of the change.
+For a competitor $U+V$ with $V$ supported in the interior of the
+rectangle, clamp $H_n$ between $U+V\pm\delta_n$ with $\delta_n$
+tending to zero and exceeding the uniform error. The clamped
+function agrees with $H_n$ near the boundary. The indicator of
+the set of strict change tends to $\ind_{\{V\ne0\}}$. Compare
+energies there, replace this indicator by the limiting one using
+boundedness of $F$, and use weak lower semicontinuity on that
+fixed set. Gradients agree almost everywhere on a coincidence
+set, proving the claim.
+
+Write $U(x,z)=z h(x/z)$. It has bottom $\min(x,0)$ and
+$U(x,z)\le\min(x,0)$. The slack height $x-U(x,z)$ has horizontal
+derivative at least the absolute value of its vertical derivative.
+Consequently its value is between the two bottom values at $x-z$
+and $x+z$, by integrating along the two characteristics (or
+first smoothing). Hence
+\[
+       h(s)=s\quad(s\le-1),\qquad -1\le h(s)\le0\quad(s\ge-1).
+\]
+It is nondecreasing. On every compact interval of
+$\{s>-1:h(s)>-1\}$ the angular Lemma~\ref{lem:angular} in
+Appendix~\ref{app:angles} makes $h$ affine. If the set were nonempty
+it would be a terminal interval where boundedness forces $h$
+constant. Continuity at its left endpoint gives the impossible
+constant $-1$. We conclude
+\begin{equation}\label{eq:fan}
+                    U(x,z)=\min(x,-z).
+\end{equation}
+
+\paragraph{Inserting intermediate slope.}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{figures/corner.pdf}
+\caption{Left, possible limits of mean slopes on the shrinking
+strip above $J$. The triangle imposes $j\le 1-p$. The barrier gives
+$j\ge5/12$ on average. Right, the new bottom replaces the corner
+by a segment of width $\rho/6$. The dashed lines show the old bottom.}
+\label{fig:corner}
+\end{figure}
+Fix a sufficiently large factorial $n$ and put $\rho=1/n$.
+Take $4\rho$ smaller than both distances to the midpoint lines
+and require
+\[
+ H(x,\rho)\le\min(x,-\rho)+\rho/48\qquad(|x|\le4\rho).
+\]
+On $[-4\rho,4\rho]$ take the minimum of $H_0$ and
+$x/2-\rho/24$ and repeat with the original increment. This inserts
+a segment $J=(-\rho/12,\rho/12)$ with slope $1/2$.
+Its minimizing extension $\widetilde H$ is below $H$. Compare
+on $[-4\rho,4\rho]\times[0,\rho]$ with the plane
+\[
+               A(x,z)=x/2-\rho/24-(5/12)z .
+\]
+At the bottom $\widetilde H\le A$ by construction. At the top
+the minimum of $A(x,\rho)-\min(x,-\rho)$ is $\rho/24$.
+On the two vertical sides use $\widetilde H\le H\le\min(x,0)$.
+Thus $\widetilde H\le A$ by plane comparison. On $J$ the bottom
+touches this plane, so for almost every $x\in J$ and $0<t\le\rho$,
+\begin{equation}\label{eq:drop}
+             \frac1t\int_0^t -\widetilde H_z(x,z)\dd z\ge5/12 .
+\end{equation}
+
+On each segment of the new bottom the mean of $\widetilde H_x$
+in a strip of depth $t$ tends to the segment slope, by integration
+in $x$ and uniform convergence of the trace. On segments of slope
+zero or one we have convergence in averaged absolute norm since
+these are the two endpoints. Uniform continuity and
+\eqref{eq:Rsign} give nonnegative limiting lower contributions
+there. On $J$, \eqref{eq:drop} and the last bound of
+\eqref{eq:Rsign} give lower limiting average at least
+$5/12-(2/3)(1-1/2)=1/12$. Thus the liminf in \eqref{eq:response}
+for $\widetilde H$ is at least $|J|/12=\rho/72$.
+\end{proof}
+
+\paragraph{A finite-depth version.}
+The same test can be made on the actual current, the quantity
+observed in the next section. Write
+$Q(t)=\int_0^t\int_{-1/4}^{3/4}q_*(\widetilde H_x,-\widetilde H_z)
+\dd x\dd z$. For every $\eps>0$ there is $K\ge0$ such that
+\begin{equation}\label{eq:depth}
+ Q(t)\ge(\rho/72-\eps)t-(4+2K)t^2\qquad(0\le t\le\rho).
+\end{equation}
+Indeed on any interval $[a,b]$ the integral of $p$ through depth
+$t$ differs from $t(\widetilde H(b,0)-\widetilde H(a,0))$ by
+at most $2t^2$, by integration in $x$ and the vertical Lipschitz
+bound. Split the period at the two ends of $J$. On the left,
+middle and right respectively use
+\[
+ q_*\ge p-3/4,\qquad q_*\ge p+j-3/4,\qquad
+ q_*\ge -1/12-\eps-Kp .
+\]
+The first two follow from the simplex. The third follows from
+$q_*(0,j)\ge-1/12$ and continuity on the compact triangle, by
+taking $K$ large away from $\{p=0\}$. Integrate the three bounds
+and use \eqref{eq:drop}. The coefficient before the error is
+$(1/4-\rho/12)/4+(\rho/6)/6-(3/4-\rho/12)/12=\rho/72$.
+This is a bound on a response in the auxiliary problem only.

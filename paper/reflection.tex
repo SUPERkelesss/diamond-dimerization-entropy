@@ -1,0 +1,199 @@
+\section{A test using only finite counts}\label{sec:reflect}
+Fix a rectangular window $B$ of $b$ horizontal cells, and
+$m\ge1$. In the cubic net read $m$ layers outwards from a plane
+of vertical occupations. The two directions give respectively
+$\sigma=+$ and $\sigma=-$. Reading backwards exchanges $U,V$
+and changes the sign of every layer without changing the plane
+coordinates.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{figures/reflection.pdf}
+\caption{Read the layers outwards from the middle plane in the
+directions of the arrows. The window bits are $x$ and the remaining
+plane bits are $o$. On the right the two slabs are conditionally
+independent given $(x,o)$. The two outer data sets, including sides,
+are then both tested against the same $e$.}
+\label{fig:reflection}
+\end{figure}
+Take a finite prism consisting of a horizontal rectangle $B$ and
+$m$ layers, looking
+in direction $\sigma\in\{+,-\}$. Let $x$ be the bottom mask on $B$,
+$o$ the remainder of its plane, and $e$ the occupations on all
+other exterior bonds of the prism, including side walls and top.
+Write $Z_e^\sigma(x)$ for the number of fillings.
+For positive $F$ on the masks put
+\[
+ Z_e^\sigma(F)=\sum_x F(x) Z_e^\sigma(x),\qquad
+ Z^\sigma(F)=\sum_e Z_e^\sigma(F).
+\]
+Here $Z^\sigma(1)$ has a completely free boundary.
+
+\subsection{An exterior test}
+Use $C_r=4^r r!$ for the factor in Lemma~\ref{lem:puncture}.
+For a given direction choose a larger rectangular box $A$ in
+the same homogeneous stack, containing the prism and both
+endpoints of all the bonds specified by $e$. Let $r_A$ be the
+number of bonds cut to isolate $A$, $W_A$ its free count and
+$W_A(e)$ its free count with those bits prescribed. If $f_0$ bits
+specify $e$, define a nonempty set
+\begin{equation}\label{eq:good}
+ \mathcal G^\sigma=\{e:W_A(e)\ge W_A/(2^{f_0+1}C_{r_A})\}.
+\end{equation}
+Let $R$ count the bonds separating the full double prism in
+the original cubic net from its exterior. Set
+\begin{align}
+ \mathcal L_\sigma(F)&=2^{-b-2}
+  \left(\frac{\min_{e\in\mathcal G^\sigma}Z_e^\sigma(F)}
+  {Z^\sigma(1)}\right)^2,\label{eq:lowerplane}\\
+ \mathcal U(F)&= C_{R+b}
+      \frac{Z^+(F)Z^-(F)}{Z^+(1)Z^-(1)}.\label{eq:upperplane}
+\end{align}
+
+\begin{proposition}[Window test]\label{prop:plane}
+For every such choice, and for either reading direction,
+\begin{equation}\label{eq:window}
+ s_h-s_c\ \ge\
+ \frac{(\mathcal L_\sigma(F)-\mathcal U(F))_+^2}
+      {2mb\,\norm F_\infty^4}.
+\end{equation}
+\end{proposition}
+For rational $F$ the right hand side uses only integers and
+rational arithmetic. In Section~\ref{sec:finish} we prove
+that it is positive for some choices, without finding their sizes.
+The case of equality of the bulk entropies can be tested
+independently by stationary reflection in
+Appendix~\ref{app:stationary}.
+
+\subsection{The entropy cost of resampling on a finite torus}
+On a cubic torus $T$ with the uniform matching law let $\pi_T$
+denote the full entrance law,
+$p_T(e)$ the single-prism exterior probabilities in direction
+$\sigma$, and $\beta_T=\sum_{e\in\mathcal G^\sigma}p_T(e)$.
+Use $M_T=\EE_{\pi_T} F^2$ with $F$ evaluated on $B$.
+Put
+\begin{equation}\label{eq:diagonal}
+ L_T=\sum_{e\in\mathcal G^\sigma}p_T(e)^2
+     \frac{\sum_x F(x)^2 Z_e^\sigma(x)^2}{\sum_x Z_e^\sigma(x)^2}.
+\end{equation}
+A zero denominator contributes zero, as then $p_T(e)=0$.
+With the same conventions for $D_h,D_c$ as in
+Section~\ref{sec:model}, we will prove
+\begin{equation}\label{eq:defect}
+ \boxed{\quad
+ \frac{\log(D_h/D_c)}{2qH}+\frac{\log2}{2H}
+ \ \ge\
+ \frac{(L_T-M_T)_+^2}{2mb\,\norm{F}_\infty^4}.\quad}
+\end{equation}
+Here $H$ is even, divisible by $m$, and greater than $2m$.
+The horizontal torus tiles by copies of $B$ with at least two
+tiles in each direction. Only the local probabilities on the
+cubic torus enter the right hand side.
+
+\paragraph{Two copies.}
+Let $S$ be a full horizontal slab of thickness $m$ read in the
+chosen direction on $T$, including the whole entrance mask $X$
+and its exit mask. Let $h_0=\mathsf H(S\mid X)$. Decomposing the
+uniform cubic matching into successive slabs gives
+\[
+ \log D_c\le \mathsf H(\pi_T)+(H/m)h_0,\qquad
+ \mathsf H(\pi_T)\le q\log 2 .
+\]
+This is the chain rule, since each further entrance is recorded
+by the preceding exit. The direction is immaterial. Sample $X$
+once and conditionally independently sample two copies of $S$
+facing away from $X$. Denote the resulting law by $\nu$.
+Both far masks have marginal $\pi_T$. The entropy of $\nu$
+is $\mathsf H(\pi_T)+2h_0$.
+
+For any law on such double slabs with those far marginals, its
+entropy minus $\mathsf H(\pi_T)$ is at most $2m\log\norm K_{\rm op}$.
+Indeed give each double slab with far masks $i,j$ weight
+$\sqrt{\pi_T(i)\pi_T(j)}$. The expected log weight is
+$-\mathsf H(\pi_T)$. If $T_m$ is the matrix from entrance to exit
+for a single slab, the sum of weights is
+$\norm{T_m\sqrt{\pi_T}}_2^2\le\norm K_{\rm op}^{2m}$.
+Here $T_m$ is a power of $K$ or its transpose up to relabelling
+masks by complements. Apply the log-sum inequality on the support
+of the law. Finally $\norm K_{\rm op}^H\le D_h$ by
+\eqref{eq:holder}.
+
+\paragraph{Independent uniform resampling.}
+Keep both far masks and every horizontal bond across tile boundaries.
+Given these retained bits, replace the filling of each double prism
+independently by a uniform legal filling. This is possible because
+all interactions between the prisms are fixed, while the shared
+entrance bits are free inside each prism. The far marginals are
+unchanged. Let $P$ denote the original joint law in one double prism
+of its two exterior patterns and its filling, and $P'$ the law after
+resampling. The entropy gain on the full torus is at least
+$(q/b)\mathsf D(P\Vert P')$ with $\mathsf D$ relative entropy.
+Indeed the new conditional entropy is the sum of the expected
+log numbers of fillings. The old conditional entropy is at most
+the sum of the old prism entropies conditioned only on their own
+two exteriors. The difference for each prism is the stated relative
+entropy, equal for all translates. The upper bound just proved gives
+\begin{equation}\label{eq:localKL}
+ \frac qb\mathsf D(P\Vert P')\le2m\log\norm K_{\rm op}-2h_0
+ \le \frac{2m}H\{\log(D_h/D_c)+q\log2\}.
+\end{equation}
+
+The event that both exteriors equal $e$ has probability at least
+$p_T(e)^2$, by conditional independence given $X$ and Jensen.
+Resampling preserves this probability. Given this event, the
+resampled bottom mask has weights $Z_e^\sigma(x)^2$. Thus
+$\EE_{P'}F^2\ge L_T$, whereas $\EE_P F^2=M_T$.
+For $0\le Y\le1$,
+$\mathsf D(P\Vert P')\ge2(\EE_P Y-\EE_{P'}Y)^2$.
+To see it, append the same Bernoulli kernel of parameter $Y$
+under both laws and project to the added bit by log-sum.
+Binary relative entropy at fixed second parameter has minimum
+zero there and second derivative $1/(u(1-u))\ge4$ in the first
+parameter $u$. Endpoints follow by limits or infinite divergence.
+Apply this to $Y=F^2/\norm F_\infty^2$ in \eqref{eq:localKL} to
+obtain \eqref{eq:defect}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:plane}]
+Take the torus large enough to contain all the fixed boxes without
+any identifications. By releasing the $r_A$ pairs around $A$ and
+cancelling the exterior factor we have
+\[
+ p_T(e)\le C_{r_A}\, W_A(e)/W_A .
+\]
+In detail, releasing only enlarges the numerator counting the
+event. In the denominator the released count is at most $C_{r_A}$
+times the original by Lemma~\ref{lem:puncture}. Summing over the
+at most $2^{f_0}$ discarded patterns gives $\beta_T\ge1/2$.
+By Cauchy--Schwarz over the masks,
+\[
+ \tfrac12\min_{e\in\mathcal G^\sigma} Z_e^\sigma(F)
+ \le\sum_{e\in\mathcal G^\sigma}p_T(e) Z_e^\sigma(F)
+ \le 2^{b/2}\sqrt{L_T}\, Z^\sigma(1).
+\]
+Indeed each summand is bounded by $2^{b/2}$ times the square
+root of its term in \eqref{eq:diagonal} times $Z_e^\sigma(1)$.
+This proves $\mathcal L_\sigma(F)\le L_T$.
+
+In the original cubic torus also release the $R$ exterior bonds
+of the double prism and the $b$ bonds on its common plane.
+Use a copy of $F$ on each newly separated bottom, so the weight
+on closed configurations is $F^2$. Again the released numerator
+dominates the closed numerator and the unweighted denominator
+increases by at most $C_{R+b}$. The two prisms and the exterior
+factor, giving $M_T\le\mathcal U(F)$. Combining with \eqref{eq:defect}
+and taking all torus dimensions to infinity through the indicated
+multiples, with $B,m,A,F$ fixed, proves \eqref{eq:window}.
+\end{proof}
+
+To prove strictness it now suffices to contradict the following
+assumption, which would follow in particular from \eqref{eq:tie}:
+\begin{equation}\label{eq:nowitness}
+ \mathcal L_\sigma(F)\le \mathcal U(F)
+   \quad\text{for all the above choices and positive rational }F.
+\end{equation}
+For fixed boxes the expressions are continuous in the finitely
+many positive weights, so \eqref{eq:nowitness} then holds for
+positive real weights as well. When the fixed shapes are
+subsequently dilated by $n$, all explicit boundary losses
+including $\log C_{r_A}$ and $\log C_{R+b}$ are
+$O(n^2\log n)$, negligible on the $n^3$ scale.

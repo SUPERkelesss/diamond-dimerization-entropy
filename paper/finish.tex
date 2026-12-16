@@ -1,0 +1,68 @@
+\section{Reversing a short slab gives the opposite sign}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume \eqref{eq:nowitness}. Let $u$ be the derivative of the bottom in
+Proposition~\ref{prop:corner} and let $H$ be its minimizing height.
+Fix $t>0$ for which the integral in \eqref{eq:response} is positive.
+For $g\downarrow0$ take $B=B_g\to\bar p$ from Lemma~\ref{lem:slow}.
+Mix $u$ with the constant $d_g=0$ or $1$, according to the direction
+of the change of mean, obtaining
+$u_g=(1-\lambda_g)u+\lambda_g d_g$ of mean $B_g$ with
+$\lambda_g\to0$.
+
+Choose a minimizing scalar flow $V_g$ for $m_{\tau_t,g}(u_g)$.
+Reverse its $q$ on $(0,t)$ only and call the result $Z_g$.
+This is feasible on the positive stack because the scalar balance
+does not see $q$. By \eqref{eq:scalarcomparison} and the definition
+of the positive infimum,
+\begin{align}
+ 0&\le E_{+,g}(Z_g;\infty)-E_{\tau_t,g}(V_g;\infty)\notag\\
+  &=-2g\int_0^t\av{q^{Z_g}}_x\dd z
+       +t\{\ell_+(B_g,-g)-\ell_+(B_g,g)\}.\label{eq:flip}
+\end{align}
+Let $r_g$ minimize \eqref{eq:floor} at $(B_g,g)$ for the positive
+sign. Testing it at $(B_g,-g)$ bounds the expression in braces
+above by $2g r_g$. By continuity of the unique minimizing $q$,
+$r_g\to(\bar p-\bar p)/3=0$. It follows that
+\begin{equation}\label{eq:nonpositive}
+        \limsup_{g\downarrow0}\int_0^t\av{q^{Z_g}}_x\dd z\le0 .
+\end{equation}
+
+The same identity and boundedness of $q$ give
+$E_{+,g}(Z_g;\infty)\le m_{+,g}(u_g)+O(tg)$.
+Moreover
+\[
+                 \limsup_{g\downarrow0} m_{+,g}(u_g)\le\cE(H).
+\]
+To see this, take $H$ with the minimizing lift at zero force,
+seal it at finite depth with arbitrarily small excess loss by
+\eqref{eq:bridge}, leaving its bottom unchanged. Up to that depth
+mix all four entries with weight $\lambda_g$ of a constant
+assignment of normal $d_g$ and $j=0$. The resulting top is
+$B_g$. Above it use the background for $B_g,g$. At fixed depth
+the cost converges by continuity, and the new tail has zero excess.
+Then let the sealing error tend to zero.
+
+On a subsequence take local weak-star limits of the \emph{full}
+triples $Z_g$. The scalar balance and bottom $u$ pass to the limit
+$Z$. On every fixed height interval starting at zero the linear
+term and the subtracted floors tend uniformly to zero. By weak
+lower semicontinuity, nonnegative slice excess and exhaustion,
+\[
+            \int_0^\infty\av{c_+(Z)}_x\dd z\le\cE(H).
+\]
+The reverse inequality follows by dropping $q$ and applying the
+definition of $\cE$. Hence the scalar height is $H$ after fixing
+the additive constant, by Lemma~\ref{lem:unique}, and $q$ is its
+unique minimizing lift almost everywhere. We used no nonlinear
+substitution into weakly convergent gradients. The observed
+integral in \eqref{eq:nonpositive} is linear in $q$ and passes to
+the limit. Since the mean of $p$ on every slice is $\bar p$,
+\[
+ 0\ge\int_0^t\av{q^Z}_x\dd z
+    =\int_0^t\int_0^1 R(H_x,-H_z)\dd x\dd z>0 .
+\]
+This contradiction yields a finite window and positive rational
+weights violating \eqref{eq:nowitness}. Proposition~\ref{prop:plane}
+now gives $s_h-s_c>0$. Use the joint limit in Proposition~\ref{prop:periodic}, for instance with
+$\eps=(s_h-s_c)/2$, to obtain the stated exponential separation.
+\end{proof}

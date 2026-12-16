@@ -1,0 +1,119 @@
+\section{One wall of a cubic window}\label{sec:window}
+Cut bonds into stubs. Each vertex still chooses one object. A join
+equates two stub bits $x_i,y_i$ on $V,U$. For $r$ joins, let
+$Z(\lambda)$ be the free count with factor
+$\exp\sum_i\lambda_i(x_i-y_i)$, allowing other positive activities.
+The joined count satisfies
+\begin{equation}\label{eq:price}
+                 Z_0\ge 2^{-r}\inf_\lambda Z(\lambda).
+\end{equation}
+Indeed in two independent samples, conditional on their sum, every
+alternating path or cycle has two fair independent colourings.
+Differences of bits at distinct stubs on the same path have opposite
+signs after complementing all $U$-stub bits. Thus distinct recoded
+bits have nonpositive covariance. For one pair the four recoded
+weights obey $AD\le BC$ in order $00,01,10,11$, and minimizing over
+its price gives $B+C+2\sqrt{AD}\le2(B+C)$. Iterate.
+The same covariance inequality gives submodularity of $\log Z$ in
+log activities on one sublattice by integrating mixed derivatives.
+
+\begin{proposition}\label{prop:periodic}
+Both periodic and free rectangular log counts per cell converge
+to the maximum entropy rate of stationary matching laws.
+\end{proposition}
+\begin{proof}
+Use translations preserving the layer word and normalize per cell.
+The entropy rate of the outgoing choices at $V$ is the infimum of
+normalized rectangle entropies aligned with whole periods, by tiling.
+This gives upper semicontinuity and attainment. Restrict a stationary
+law to a box. Its paired stubs have equal means, so log-sum at every
+price, then \eqref{eq:price}, gives the lower bound with surface loss.
+Conversely root uniform free fillings at a uniform cell of fixed
+layer phase and take a local limit, which is stationary. Tile by fixed
+rectangles, average over the tiling offsets and use subadditivity and
+concavity of entropy. Boundary stubs and incomplete rectangles cost
+a vanishing fraction. Thus the upper limit is bounded by every
+normalized rectangle entropy of the limit. Periodic counts are
+bounded by free counts.
+\end{proof}
+
+\paragraph{The cost of opening.}
+Opening $r$ unit-weight bonds in a cubic torus multiplies its count
+$D$ by at most $C_r=4^r r!$. Recall the switching proof \cite{KRS}.
+Let $M$ be the largest count with opposite holes $u,v$. For adjacent
+holes add the edge. Otherwise translate the maximizing pair to
+$u',v'$ with $u'$ adjacent to $v$. Superpose two matchings with
+these respective holes and switch the alternating path from $u$,
+ending at $v$ or $u'$. Add $u'v$ in the copy now missing its ends.
+The result consists of a perfect matching and one missing $u,v'$.
+The location of the added edge, originally absent from both copies,
+specifies the case for inversion. Thus $M^2\le DM$. For $k$ holes
+on each side superpose with a perfect matching and switch from a
+specified hole to its partner. There are at most $k$ choices, giving
+$k!D$ by induction. Sum over the $4^r$ endpoint patterns, dropping
+the prohibition on opened edges in the remaining graph.
+
+\paragraph{Two outward slabs.}
+Let $K$ count positive layer fillings from incoming to outgoing masks.
+Reversal exchanges $U,V$ and gives $K^{\mathsf T}$. Hence
+\[
+ D_c=\tr K^H,\qquad D_h=\tr((KK^{\mathsf T})^{H/2})\ge\norm K_2^H ,
+\]
+where the norm is the operator norm. Assume henceforth $s_h\le s_c$.
+Fix a rectangular window $B$ of $b_0$ cells and depth $m$.
+Use cubic tori tiled horizontally by $B$, with $H$ divisible by
+$2m$ and all lengths tending to infinity. In either reading
+direction $\sigma$, let $X$ have the full entrance law $\pi$
+of the uniform cubic matching. Given $X$ sample two independent
+outward $m$-slabs in that direction. If $h_0$ is the conditional
+entropy of one slab, the chain rule gives
+$\log D_c\le N\log 2+(H/m)h_0$.
+The pair has entropy $\mathsf H(\pi)+2h_0$.
+Every law with both far marginals $\pi$ has entropy at most
+$\mathsf H(\pi)+2m\log\norm K_2$. Indeed weight each filling with
+far masks $i,j$ by $\sqrt{\pi_i\pi_j}$. The sum is the squared norm
+of $K^m$ or its transpose applied to $\sqrt{\pi}$, and log-sum applies.
+
+Keep the far masks and the bonds between tiles. Resample the
+double prisms independently and uniformly, freeing the shared
+entrance inside each. For the law $P$ of one double prism including
+its two walls and its resampled law $P'$, conditional subadditivity
+bounds the old entropy given the retained bits by the sum of
+entropies conditioned on each prism's own walls. Thus
+\[
+ 0\le \frac{N}{b_0}D_{\rm KL}(P\Vert P')
+ \le 2m\log\norm K_2-2h_0
+ \le \frac{2m}{H}\big(\log(D_h/D_c)+N\log2\big).
+\]
+Consequently each limiting local law is uniform given its walls,
+by division by $N$ and lower semicontinuity. Take a common
+subsequence for both directions.
+
+\paragraph{Choosing one wall.}
+Write $Z_e^\sigma(x)$ for the single prism count with bottom mask
+$x$ and remaining wall bits $e$ (sides and top). Sum against $F(x)>0$
+to define $Z_e^\sigma(F)$, then sum over $e$ for $Z^\sigma(F)$.
+Choose a most probable single wall $e_\sigma$ in the limit.
+With $d$ wall bits its probability is at least $2^{-d}$.
+Both walls equal it with probability at least $2^{-2d}$ by
+conditional independence and Jensen before taking the limit.
+There the bottom weights are proportional to $Z_{e_\sigma}^\sigma(x)^2$.
+For the limiting cubic bottom law $\pi_B$ this gives
+\begin{equation}\label{eq:window}
+ 2^{-2d-b_0}
+ \left(\frac{Z_{e_\sigma}^\sigma(F)}{Z^\sigma(1)}\right)^2
+ \le \EE_{\pi_B} F^2
+ \le C_{R+b_0}\frac{Z^+(F)Z^-(F)}{Z^+(1)Z^-(1)} .
+\end{equation}
+The left follows by Cauchy--Schwarz over $x$. For the right, open
+the $R$ outer bonds of the original cubic double prism and its
+$b_0$ middle bonds. Use $F$ on each new face. The numerator can
+only grow, the denominator grows by at most $C_{R+b_0}$, and the
+exterior cancels. Likewise, isolating any larger box $A$ containing
+these wall bonds by $r$ cuts gives for its free counts
+\begin{equation}\label{eq:wall}
+             W_A(e_\sigma)\ge 2^{-d} W_A/C_r .
+\end{equation}
+Indeed the uncut probability of the specified wall is at most
+$C_r W_A(e_\sigma)/W_A$. All outer torus limits here precede any
+change of window size or field.

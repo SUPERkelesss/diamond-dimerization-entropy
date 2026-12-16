@@ -1,0 +1,54 @@
+\section{What was checked}
+The graph theorem has a separate Lean proof \cite{Long}.
+The present argument reuses the bulk entropy and shell sections
+of that manuscript. The fixed-trace comparison also appears in
+the short ice manuscript \cite{ShortIce}. For dimers there is a
+new constraint in the cutoff region. In a positive layer with $j=0$
+the feasible range is $p-3/4\le q\le1/4$. At $p=1/4,q=-1/2$
+any increase of $p$ alone leaves it. Equation~\eqref{eq:insert}
+preserves horizontal proportions in the corrected part instead.
+
+The alternate Lean theorem
+\texttt{ShortStrict.strict\_matching\_entropy}
+proves the joint periodic limits and strict sign for common even
+heights. It uses the original discrete comparison, the common
+current in \texttt{ShortCurrent.lean} and the least solution in
+\texttt{ShortLeast.lean}. The dependency check in
+\texttt{ShortAudit.lean} excludes the original strict theorem and
+the weighted-square argument for height uniqueness. Only the
+null-line lemma from that file is used.
+
+For the new cutoff, \texttt{ShortPatch.lean} checks feasibility,
+the pointwise cost and error estimates, the top match and the
+product-rule algebra of \eqref{eq:transport}. The one-wall selection,
+continuum construction and two-sided comparison in this manuscript
+remain analytic arguments. The original project and this revision
+were developed with OpenAI Codex and are open to independent review.
+
+\begin{thebibliography}{9}
+\bibitem{Long}
+\emph{Perfect-matching entropy on hexagonal and cubic diamond},
+project manuscript, 16 December 2026.
+See \texttt{paper/diamond.tex} and \texttt{lean/VERIFICATION.md}.
+\bibitem{ShortIce}
+\emph{A shorter proof of the ice entropy gap}, companion project
+manuscript, 16 December 2026.
+\bibitem{Ice}
+H. Chen, \emph{Strict separation of proton configurational entropies
+in cubic and hexagonal ice}, companion manuscript, 15 December 2026.
+\href{https://github.com/SUPERkelesss/ice-residual-entropy/tree/a021d7dd3a07b297fa438cb06e16d25b0185ba3b/paper/arxiv}{Manuscript sources}.
+\bibitem{Flows}
+\emph{Strict concavity of entropy for periodic binary flows},
+companion manuscript, 14 December 2026. The matching case
+is included in Appendix~\ref{app:rigid}.
+\bibitem{CSW}
+N. Chandgotia, S. Sheffield and C. Wolfram,
+\emph{Large deviations for the 3D dimer model}, \arxiv{2304.08468v3}.
+\bibitem{KRS}
+C. Kenyon, D. Randall and A. Sinclair,
+\emph{Approximating the number of monomer-dimer coverings of a lattice},
+\href{https://doi.org/10.1007/BF02183743}{J. Stat. Phys. \textbf{83},
+637--659 (1996)}, proof of Theorem 6.
+\bibitem{Kenyon}
+R. Kenyon, \emph{Lectures on dimers}, \arxiv{0910.3129v1}.
+\end{thebibliography}

@@ -1,0 +1,130 @@
+\section{From a cubic window to every prescribed trace}\label{sec:surface}
+Use normalized horizontal averages $\av{\cdot}$ on
+$\TT_1\times\TT_L$ with $\TT_d=\RR/d\ZZ$ and $L$ a positive integer.
+For each layer sign put $\bar p=1/4$ and
+\[
+ p=a_3,\quad j=\sigma(a_1-a_2),\quad q=\sigma(\bar p-a_0),
+ \qquad c_\sigma(p,j,q)=C(a).
+\]
+The cost is even in $j$ and $c_-(p,j,q)=c_+(p,j,-q)$.
+A flow takes values in the corresponding simplex and satisfies
+$\partial_zp+\partial_x j+\partial_y q=0$ in distributions.
+For a stack constant on finitely many intervals including a final
+half-line, put
+\[
+ \cA_\sigma(v)=\inf_{p_0=v}\int_0^\infty\av{c_{\sigma(z)}}\dd z,
+ \qquad \cP_\sigma(f)=\sup_v\{\av{fv}-\cA_\sigma(v)\}.
+\]
+Here $p_z$ denotes the trace at depth $z$. Pairing $p$ with any
+smooth horizontal test gives a Lipschitz function of depth by
+balance, so traces are well-defined and pass to local weak-star
+limits. Every finite-cost flow has $\av{p_z}=\bar p$ by Jensen and
+the unique zero. Compactness on bounded strips and lower
+semicontinuity of convex integrals give attainment of finite optima,
+convex weak-star lower semicontinuity of $\cA$ (infinite on
+infeasible data), and $\cP_\sigma^h(f)\downarrow\cP_\sigma(f)$ for
+free tops at $h\to\infty$. Use diagonal extraction and nonnegative cost.
+
+\begin{proposition}\label{prop:common}
+Under the assumed ordering, all these stacks have the same
+$\cA(v)$ for every trace $v$. Also
+$\cP_+(f\wedge g)+\cP_+(f\vee g)\le\cP_+(f)+\cP_+(g)$ for $L^1$ fields.
+\end{proposition}
+\begin{proof}
+First treat a constant sign. For lattice coordinates $(u,v,z)$
+in units of $1/n$ the centered currents are
+$(\sigma(a_1-\bar p),\sigma(a_2-\bar p),p-\bar p)$.
+In coordinates $x=u-v,\ y=u+v+\sigma z$ they become
+$(j,q,p-\bar p)$. Both bottom maps coincide. For integer $h$ and
+$M$ a multiple of $L$, use the prism $[0,M)^2\times[0,h)$ and
+\[
+  F_n(\omega)=\exp\left(n\sum_{0\le i,k<Mn}
+       f((i-k)/n,(i+k)/n)\omega_{ik}\right),\qquad V_n=n^3M^2
+\]
+for continuous $f$. We have $\log Z^\sigma(1)/V_n\to hP_c$.
+We give both bounds needed in \eqref{eq:window}.
+
+\paragraph{Free upper bound.}
+Take the law weighted by $F_n$ and pass to weak-star limits of
+outgoing means as step functions and of the bottom bits at fixed
+$M,h$. Subtracting the two vertex equations in each cell gives the
+sum of backward differences in directions $\sigma e_1,\sigma e_2,e_3$.
+Sum by parts against a smooth test vanishing near the top and divide
+by $n^2$. This gives the stated balance with bottom trace, up to side
+terms bounded by the test supremum times the side area.
+Tile with cubes of side $l\to\infty$, $l/n\to0$. Their averaged means
+have the same weak limit. Subadditivity, Section~\ref{sec:block}
+and concavity bound entropy per $V_n$ by the integral of $S$ in the
+limit, normalized horizontally. The unused volume is negligible.
+Thus log-sum bounds the normalized log ratio by reward minus cost.
+Conditionally average over the map to $(x,y)$ modulo the periods.
+It sends normalized area to normalized area, preserves reward and
+reduces cost by Jensen. The side error for a fixed pulled-back test
+is $O(h/M)$ after normalization. Letting $M\to\infty$ gives
+\[
+ \limsup_M\limsup_n V_n^{-1}\log\frac{Z^\sigma(F_n)}{Z^\sigma(1)}
+ \le \cP_\sigma^h(f).
+\]
+
+\paragraph{Lower bound with the chosen wall.}
+Take $A=[-1,M+1)^2\times[-2,h+1)$ in the same units.
+By \eqref{eq:wall} the uniform law there with $e_\sigma$ prescribed
+loses at most $O_{M,h}(n^2\log n)$ entropy. Its fractional means
+converge weakly to $\bar a$ throughout $A$. Indeed the block
+upper bound forces every limit to maximize $S$ almost everywhere.
+
+Choose a smooth near-optimal periodic trial, uniformly interior,
+flat above a finite depth. To obtain one, convolve horizontally.
+At arbitrarily late slices the original mean absolute deviation
+from the center tends to zero, hence the smoothed normal deviation
+$u=p-\bar p$ is uniformly small. Interpolate to the center over one
+unit, using periodic primitives in $x,y$ of $u-\av u_x,\av u_x$
+for $j,q$ respectively, at vanishing cost. Mix slightly with the
+center. For vertical smoothing one may extend just below zero with
+fixed smooth horizontal currents and $p$ varying linearly to cancel
+their divergence. Use the original coordinates for this extension
+and convolution. The strict margin persists and the bottom reward
+converges. Choose $h$ above the flat tail's starting depth.
+
+Pull back to the square. Multiply centered currents by a smooth
+horizontal cutoff $\zeta$ equal to one except in a wide side collar
+and zero near the walls. With $d$ the two original centered horizontal
+currents, add $\int_z^h\nabla\zeta\cdot d\,\dd t$ to $p$ to restore
+balance. A sufficiently wide fixed transition fits the margin and
+its relative loss vanishes with $M$. On the mesh assign $a_1,a_2,p$
+by their uncentered averages over the three corresponding outgoing
+cell faces. Complete the sum to one with $a_0$. The divergence theorem
+gives the incoming sum one, and smoothness gives $O(1/n)$ errors.
+
+Use Lemma~\ref{lem:patch} with outer box $[0,M)^2\times[-1,h)$
+and inner box inset slightly on all sides inside the flat collars,
+with bottom $-1/2$. Patch the prescribed-wall means outside to
+the center inside. Restrict to the prism, then put the mesh trial
+in the flat core. Its bottom is open and its other changes stay
+away from the core walls. Apply the block lower bound to cubes in
+the core and use zero entropy on the remainder, with the prescribed
+wall kept fixed. Joins cost $O_{M,h}(n^3/l+n^2)$ in log count.
+The normalized top loss can be made arbitrarily small by the inset,
+and the side loss by large $M$. Thus for every $\eps>0$, for all
+sufficiently large $h$ and then $M$,
+\[
+ \liminf_n V_n^{-1}\log\frac{Z_{e_\sigma}^\sigma(F_n)}{Z^\sigma(1)}
+ \ge \cP_\sigma(f)-\eps .
+\]
+
+\paragraph{Identifying the actions.}
+All explicit log losses in \eqref{eq:window} are $o(V_n)$ at fixed
+$M,h$. Use the bounds in order $n,M,h$ and let $\eps\downarrow0$.
+For both signs $2\cP_\sigma(f)\le\cP_+(f)+\cP_-(f)$.
+The free ratios also converge in this iterated sense, so the
+submodularity from Section~\ref{sec:window} passes to $\cP_+$.
+Approximation in normalized $L^1$ preserves these conclusions since
+$0\le p_0\le1$. Convex biconjugation for $(L^\infty,L^1)$ now gives
+$\cA_+=\cA_-=\cA$. For either sign $s$,
+\[
+ \cA(v)=\inf_w\{K_s^t(v,w)+\cA(w)\},
+\]
+where $K_s^t$ is the cost of a band of thickness $t$ between the
+two traces. Only the normal components must agree when gluing.
+Iterate from the last half-line.
+\end{proof}

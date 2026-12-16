@@ -1,0 +1,175 @@
+\section{Transporting a linear cutoff}\label{sec:local}
+We use Proposition~\ref{prop:common} twice in the same interval.
+The transport below keeps the horizontal dimer proportions intact
+when a slow component is saturated.
+
+\subsection{Selecting a mean}
+Choose a smooth periodic $\phi$ of period one with $\phi'\ge-1$
+and $\phi'=-1$ on $(1/4,3/4)$. For small $g\ne0$ use
+$f(y)=|g|\phi(\operatorname{sgn}(g)y)$. At $L=1$ select the
+maximizing trace $b_g$ of least $L^2$ norm. Convexity and compactness
+give this unique selection. Translation invariance makes it
+independent of $x$.
+
+Here is the order property of the selection. For $f_1\ge f_2$
+temporarily subtract $\lambda\av{v^2}/2$, $\lambda>0$, from the
+score. The two selected traces $v_i$ now maximize the original
+scores at $h_i=f_i-\lambda v_i$, by testing a segment to any
+competitor. Test $v_1,v_2$ at $h_1\vee h_2,h_1\wedge h_2$
+respectively. Submodularity gives
+$\av{(h_2-h_1)_+(v_1-v_2)}\le0$. The integrand is nonnegative
+and equals $\lambda(v_1-v_2)_+^2$ where $f_1=f_2$.
+The order there passes to weak limits as $\lambda\downarrow0$,
+which are the least-norm optima by the maximizing inequality.
+
+For $g>0$ compare $f(y+s)+gs$ with $f(y)$ for $s>0$. The former
+dominates, and constants do not change the selection. Thus $b_g$
+is nonincreasing on the affine interval, up to a null set.
+For $g<0$ the same comparison reverses the order. As $g\to0$
+the action tends to zero by the flat competitor. Hence $b_g$
+converges weak-star to $\bar p$, and locally uniformly on the
+interval by monotonicity. Choose a continuity point
+$y_g\in(2/5,3/5)$ and set $B=b_g(y_g)$. Thus $B\to\bar p$.
+
+On the long torus take $f_L(y)=Lf(y/L)$. Every stack of
+Proposition~\ref{prop:common} has a maximizer with bottom $b_g(y/L)$.
+Indeed for the positive stack average in $x$, set $j=0$ by symmetry
+and dilate $y,z$ together. Both reward and cost scale by $L$.
+Now use the common action at that trace.
+
+\subsection{The scalar problem}
+For an $x,z$ flow with $\av{p}_x=B$ and
+$\partial_zp+\partial_x j=0$, let
+\begin{align*}
+ \ell_s(B,g)&=\min_q(c_s(B,0,q)-gq),\\
+ E_\sigma(V;H)&=\int_0^H
+ \big(\av{c_{\sigma(z)}(V)-gq^V}_x-\ell_{\sigma(z)}(B,g)\big)\dd z .
+\end{align*}
+The integrand is nonnegative by convexity and evenness in $j$.
+The allowed slopes form $\cT=\{p\ge0,\ |j|\le1-p\}$, with
+$0\le a_0\le1-p-|j|$. Minimization in $q$ at fixed $p,j$ has
+a unique continuous optimizer by Proposition~\ref{prop:cost}
+(a nontrivial fibre changes three entries). The background
+attaining $\ell_s$ is interior near $(\bar p,0)$.
+
+Denote by $m_\sigma(u)$ the minimum infinite excess with bottom
+$u\in[0,1]$ of mean $B$. Compactness and exhaustion give attainment.
+For finiteness, join $u$ to $B$ in one unit of depth by
+\begin{equation}\label{eq:bridge}
+ p=\int_{-1/2}^{1/2}u(x-vz)\dd v,\qquad
+ j=-\int_{-1/2}^{1/2} v(1-u(x-vz))\dd v .
+\end{equation}
+This balances, has $|j|\le(1-p)/2$ and admits the minimizing lift.
+Use the slice backgrounds afterwards. A finite-excess flow can
+likewise be sealed at arbitrarily late depths at arbitrarily small
+extra cost. On slices with vanishing excess every limit of the
+occupation distributions is a point mass at the background.
+Indeed its barycenter minimizes at mean $B$ by Jensen and symmetry,
+uniquely by interior strictness, and equality in Jensen there
+forces concentration. Thus $\|p-B\|_1\to0$ on these slices and
+\eqref{eq:bridge} stays close to $(B,0)$ in averaged absolute value,
+uniformly in depth.
+
+\begin{proposition}\label{prop:scalar}
+For fixed small $g\ne0$ and the selected $B$, the value $m_\sigma(u)$
+is the same for every finite succession of signs with constant tail.
+\end{proposition}
+\begin{proof}
+Fix a depth $H$ and a scalar trial $V$ through $H$ with $p_H^V=B$.
+Take $L=n^4$. Center an interval $I$ of length $n^3$ at $Ly_g$,
+with fraction $a=1/n$. Use brackets for normalized averaging over $I$.
+Consider any global flow $U$ whose $x$-mean bottom tends uniformly
+to $B$ on $I$ enlarged by $2n$. The field has derivative $-g$ there.
+
+Convolve in $y$ by a smooth even probability kernel of radius $n$
+to get $W$. Its cost cannot increase and the reward loss is
+$O_g(n^2/L)=o(a)$ by moving convolution onto $f_L$.
+Let $S=(p^s,0,q^s)$ be the $x$-average with $j$ set to zero.
+It costs no more and has the same reward as $W$.
+Since $|\partial_z p^s|=|\partial_y q^s|=O(1/n)$, we have
+$p^s=B+o(1)$ through depth $H$ on $I$ enlarged by $n$.
+In particular $p^s,1-p^s\ge r$ there for some fixed $r>0$.
+
+\paragraph{The correction.}
+Write $(\rho,k,w)=(1-p,-j,\sigma a_0)$. This is also a conserved
+current, and $|w|\le\rho$. Choose $\chi$ supported on $I$, equal to
+$1-\eps_n$ except on two linear ramps of width $n$, with
+$\eps_n\downarrow0$ specified below. Keep $S$ above $H$. Below it use
+\begin{equation}\label{eq:insert}
+ (\rho',k',w')=(1-\chi+d)(\rho^s,0,w^s)+\chi(\rho^V,k^V,w^V).
+\end{equation}
+Here $d=d(x,y,z)$ solves
+\begin{equation}\label{eq:transport}
+ \rho^s\partial_z d+w^s\partial_y d=\chi'(w^s-w^V),\qquad
+ d_H=\chi\,\frac{\rho^s_H-(1-B)}{\rho^s_H}.
+\end{equation}
+These are exactly the product rule and top matching for
+\eqref{eq:insert}. No $x$ derivative of $d$ occurs.
+
+This equation needs only one integration. On the enlarged interval
+use a Lipschitz coordinate $\xi$ with
+$\dd\xi=\rho^s\dd y-w^s\dd z$, which exists by slow balance.
+The map $(y,z)\mapsto(\xi,z)$ is bi-Lipschitz there since
+$\rho^s\ge r$. At fixed $\xi$ the inverse has speed
+$w^s/\rho^s$ of magnitude at most one. For each $x$ integrate
+$\chi'(w^s-w^V)/\rho^s$ backwards from the displayed terminal
+data at fixed $\xi$. The paths meeting $I$ remain in its
+$H$-neighbourhood for $n>2H$. Set $d=0$ on all other paths.
+This also proves weak balance for measurable trials. Indeed the
+test derivative $\rho^s\partial_z+w^s\partial_y$ becomes
+$\rho^s\partial_z|_\xi$, and the factor cancels the Jacobian
+in $\dd y=\dd\xi/\rho^s$ at fixed depth.
+Since $|w^s-w^V|\le1$,
+\[
+ |d|\le\frac{\sup_I|p^s_H-B|+H/n}{r}\le r\eps_n^2
+\]
+for a suitable $\eps_n\to0$. The same bound holds at the bottom.
+
+In occupations we have added $d(a_0^s,a_1^s,a_2^s,-\rho^s)$ to
+the ordinary mixture. Write $d=(1-\chi)\eps_n b$, $|b|\le r$.
+In the slow row multiply the horizontal occupations by $1+b$,
+subtract $b\rho^s$ from the vertical one and use this row in
+fraction $\eps_n$ of the slow part. This proves feasibility even
+at zero entries and adds at most $\eps_n P_c$ to the convex cost
+bound on the affected set. The scalar trial requires no slack.
+At the bottom the same formula for the normal component uses only
+$p^s_0,p^V_0$. The new bottom converges in interval average to
+$p^V_0$ uniformly in $x$, and its $x$-mean stays uniformly
+$B+o(1)$ also on the $n$-neighbourhood.
+
+\paragraph{The score.}
+Write $\mathcal S$ for reward minus cost and set
+\[
+ D_n=\int_0^H\big([\av{c_{\sigma(z)}(W)-gq^W}_x]
+                      -\ell_{\sigma(z)}(B,g)\big)\dd z .
+\]
+The new flow $U'$ satisfies
+\begin{equation}\label{eq:gain}
+ \mathcal S(U')-\mathcal S(U)\ge a\{D_n-E_\sigma(V;H)-o(1)\}.
+\end{equation}
+Indeed at fixed top, balance makes the reward change from $S$
+equal to $\int_0^H\av{g(q'-q^s)}\dd z$. Use the cost bound above
+and replace $\chi$ by $\ind_I$, with normalized error
+$O_H(a\eps_n+(n+H)/L)$. Outside the patch the averaging only helps.
+
+A weak-star limit of $[W]$ on the strip is scalar, with bottom
+the corresponding limit of $[p^U_0]$. The end flux in a weak
+balance test is $O(1/|I|)$, and smoothing changes the averaged
+bottom by $O(n/|I|)$. By Jensen and lower semicontinuity its
+excess is at most $\liminf D_n$ along a subsequence realizing
+this limit. In particular $\liminf D_n\ge0$.
+
+\paragraph{Changing stacks.}
+Start with the maximizer on $\sigma$ and insert $V$. Its score
+is within $a(E_\sigma(V;H)+o(1))$ of the optimum. Take a minimizer
+on another stack $\tau$ at the \emph{whole new bottom}.
+Its score is at least as high and the global maximum is common.
+Repeat \eqref{eq:gain} there with the zero-excess background
+of $\tau$. Use smoothing radius $n/2$ this time, so the available
+$n$-neighbourhood suffices. The score cannot exceed the maximum. Hence a scalar
+flow on $\tau$ with bottom $p_0^V$ and free top at $H$ has
+excess at most $E_\sigma(V;H)$. Take sealed approximations of a
+minimizer on $\sigma$ with $H\to\infty$, then use compactness
+and nonnegative excess. This gives $m_\tau(u)\le m_\sigma(u)$.
+Interchange the stacks.
+\end{proof}

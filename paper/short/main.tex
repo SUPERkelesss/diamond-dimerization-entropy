@@ -1,0 +1,84 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
+\graphicspath{{../figures/}}
+\definecolor{ink}{RGB}{29,62,91}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea,
+pdfdisplaydoctitle=true,pdftitle={A shorter proof of the diamond dimer entropy gap},
+pdfauthor={Research draft prepared with OpenAI Codex}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{\bfseries\LARGE A shorter proof of the diamond dimer entropy gap}
+\author{\normalsize Research draft for the diamond-dimerization-entropy project}
+\date{\small 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare perfect matchings of two periodic diamond nets.
+Under equality of their entropies, fixing the whole bottom trace
+would make the surface cost independent of layer reversals.
+A linear cutoff transports a correction along the horizontal
+dimer flow, even at saturated horizontal occupations. This gives
+equality of scalar excess costs in both directions. At zero force
+the observed current is the same for every minimizing height.
+We can therefore select the least height for a corner comparison
+and dispense with a height uniqueness theorem.
+\end{abstract}
+
+\section{The comparison}
+On $Q=\ZZ/a\ZZ\times\ZZ/b\ZZ$ take vertices $V_k(u),U_k(u)$ in
+each layer $k$ modulo $H$. Join $V_k(u)$ to
+\[
+ U_k(u),\quad U_k(u+\sigma_k e_1),\quad U_k(u+\sigma_k e_2),\quad U_{k+1}(u).
+\]
+Write $D_c$ for the number of perfect matchings with $\sigma_k=1$
+and $D_h$ for $\sigma_k=(-1)^k$ with $H$ even. Write $N=ab$.
+\begin{theorem}\label{thm:main}
+As $a,b,H$ tend independently to infinity the limits
+$s_\alpha=\lim(2NH)^{-1}\log D_\alpha$ exist. On common even heights,
+\[
+          \lim\frac{1}{2NH}\log\frac{D_h}{D_c}=s_h-s_c>0 .
+\]
+\end{theorem}
+The logarithm is natural and the normalization is per atom.
+In the proof $P_\alpha=2s_\alpha$ is per two-atom cell.
+We use the fixed-trace idea of the companion studies \cite{Long,ShortIce}.
+Section~\ref{sec:window} needs only the most probable wall of a
+fixed cubic window. Sections~\ref{sec:local} and~\ref{sec:corner}
+give the transport and selection arguments. Appendix~\ref{app:angles}
+proves the angular fact used at the corner. The result gives the sign
+of the gap without an explicit lower bound.
+
+\input{window}
+\input{../bulk}
+\input{surface}
+\input{local}
+\input{corner}
+\appendix
+\input{../rigidity}
+\input{angles}
+\input{sources}
+\end{document}
