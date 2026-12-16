@@ -4,7 +4,7 @@
 
 [Short paper · 16 pages](output/pdf/diamond-short.pdf) · [Full paper · 29 pages](output/pdf/diamond.pdf) · [Proof guide](RESEARCH.md) · [Lean verification](lean/README.md)
 
-A perfect matching places one dimer at each atom, pairing it with a nearest neighbour. Every matching has weight one. For horizontal periods $a,b$ and a common height of $2h$ layers, let $D_{\rm hex}$ and $D_{\rm cub}$ denote the two matching counts. Both graphs have $N=4abh$ atoms. With natural logarithms,
+A perfect matching partitions the atoms into nearest-neighbour pairs. Each pair forms one dimer. Every matching has weight one. For horizontal periods $a,b$ and a common height of $2h$ layers, let $D_{\rm hex}$ and $D_{\rm cub}$ denote the two matching counts. Both graphs have $N=4abh$ atoms and each matching contains $2abh$ dimers. With natural logarithms,
 
 $$
 \lim_{\min(a,b,h)\to\infty}\frac{1}{4abh}

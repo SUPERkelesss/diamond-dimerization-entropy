@@ -25,6 +25,14 @@ Passed 134 declaration audits, including both strict entropy theorems.
 
 The library audit checks the project module count and transitive axiom dependencies, including those of automatically generated declarations. It also checks a concrete version of `Diamond.strict_matching_entropy` with the cardinality of perfect-matching subgraphs and denominator $4abh$. The 134 named checks are a separate list of type and axiom queries.
 
+The release build used the following command in a directory with no project `.olean` files. The [fresh mode](../scripts/check_proof.py) also reproduces this setup in a temporary directory.
+
+~~~sh
+LEAN_NUM_THREADS=6 python3 -B scripts/check_proof.py --types --replay
+~~~
+
+After the audit, `leanchecker --fresh --verbose DiamondDimerizationEntropy` replayed the full main library and its imports into a fresh kernel environment. This checks the compiled declarations with the kernel implementation supplied by Lean.
+
 ## Alternate proof
 
 ~~~sh
@@ -41,6 +49,22 @@ Passed. WeightedSquare dependencies: 18 in original, only avoid_level in alterna
 The counts include generated helpers, restricted to project declarations reachable from the rectangular comparison theorems. In the alternate proof, `Cylinder.avoid_level` states that a fixed horizontal line has measure zero. The proof uses no weighted-square vanishing theorem. The checker replayed `ShortPatch`, `ShortCurrent`, `ShortLeast` and `ShortStrict` individually against their respective imports.
 
 The two proofs share the finite-window and mesh comparison leading to `Fast.attain`. The alternative uses the common current and a least height. The local cutoff calculations in `ShortPatch` are a separate check of the short paper. The one-wall argument, continuum transport and two-sided comparison in that paper remain open to direct mathematical review.
+
+## Cross-check of exported proofs
+
+~~~sh
+LEAN_NUM_THREADS=4 python3 -B scripts/check_proof.py --cross-check
+~~~
+
+The 134 declarations in [Audit.lean](Audit.lean) and their transitive dependencies were exported once to a 570,325,263-byte file. The same export was accepted by all three checkers.
+
+| Checker | Input | Result |
+| --- | --- | --- |
+| `leanchecker` | `--from-export` | Accepted |
+| `lean4lean` | `--import` | Accepted |
+| `nanoda_bin` | JSON configuration with the three permitted axioms | Accepted |
+
+The export covers the selected main-library results. The separate modules for the alternate proof are covered by the replay above.
 
 ## Other reproducibility checks
 
